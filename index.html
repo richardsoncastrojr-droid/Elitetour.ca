@@ -2,333 +2,394 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Elite Tour Limo Service Canada | Executive Chauffeur & Private Tours</title>
     
-    <!-- Google Fonts & Tailwind CSS -->
+    <!-- Meta Tags SEO & Identidade -->
+    <meta name="description" content="Premier Executive Chauffeur, Airport Transfers (YYZ & YTZ), Corporate Travel, and Niagara Falls VIP Tours in Toronto and across Ontario, Canada.">
+    <meta name="theme-color" content="#0B0C10">
+
+    <!-- Tipografia de Luxo: Cinzel (Títulos) & Plus Jakarta Sans (Texto) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        serif: ['Cinzel', 'serif'],
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
                     colors: {
-                        gold: {
-                            400: '#E5C07B',
-                            500: '#D4AF37',
-                            600: '#AA820A',
-                        },
                         dark: {
-                            900: '#0B0F17',
-                            800: '#111827',
-                            700: '#1F2937',
-                            600: '#374151',
+                            900: '#07080a',
+                            800: '#0c0e12',
+                            700: '#14171f',
+                            600: '#1e222d'
+                        },
+                        gold: {
+                            light: '#F3E5AB',
+                            DEFAULT: '#C5A059',
+                            dark: '#9E7D3B',
+                            accent: '#D4AF37'
                         }
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
                     }
                 }
             }
         }
     </script>
+
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
     <style>
-        .gold-gradient {
-            background: linear-gradient(135deg, #DFBA5B 0%, #C5A046 50%, #9E7D2B 100%);
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA7C11 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        .bg-pattern {
-            background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+        .gold-border-glow {
+            border: 1px solid rgba(197, 160, 89, 0.35);
+            box-shadow: 0 0 20px rgba(197, 160, 89, 0.08);
+        }
+        .gold-border-glow:hover {
+            border-color: rgba(212, 175, 55, 0.7);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+        }
+        .custom-pattern {
+            background-color: #07080a;
+            background-image: radial-gradient(#1c202a 1px, transparent 1px);
             background-size: 32px 32px;
         }
     </style>
 </head>
-<body class="bg-dark-900 text-gray-200 font-sans antialiased selection:bg-gold-500 selection:text-black">
 
-    <!-- TOP BAR DE CONTATO RÁPIDO -->
-    <div class="bg-black/90 border-b border-white/10 px-4 py-2 text-xs">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
-            <div class="flex items-center space-x-4 text-gray-400">
-                <span class="flex items-center gap-1.5">
-                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-500"></i> Toronto, Greater Area & Ontario - Canada
+<body class="custom-pattern text-slate-200 font-sans antialiased overflow-x-hidden selection:bg-gold selection:text-black">
+
+    <!-- Top Credential Bar -->
+    <div class="bg-dark-900 border-b border-dark-600/60 py-2 px-4 text-xs">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left text-slate-400">
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <span class="flex items-center gap-1 text-gold">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                    City of Toronto VFH Licensed Chauffeur: <strong class="text-slate-200 font-mono">VP-2026-00146-5CB45E</strong>
                 </span>
-                <span class="hidden md:inline">|</span>
-                <span class="hidden md:flex items-center gap-1.5">
-                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-gold-500"></i> Fully Licensed & Insured Limo Service
-                </span>
+                <span class="hidden md:inline text-dark-600">|</span>
+                <span class="hidden md:inline text-slate-400">Ontario Sole Proprietorship: <strong class="text-slate-200 font-mono">1001892134</strong></span>
             </div>
-            <div class="flex items-center space-x-6 text-gray-300">
-                <a href="tel:+16477032727" class="hover:text-gold-400 flex items-center gap-1.5 transition font-medium">
-                    <i data-lucide="phone-call" class="w-3.5 h-3.5 text-gold-500"></i> 24/7 Dispatch: +1 (647) 703-2727
+            <div class="flex items-center gap-4">
+                <a href="tel:+16477032727" class="hover:text-gold transition-colors flex items-center gap-1">
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-gold"></i> +1 (647) 703-2727
                 </a>
-                <span class="bg-gold-500/10 text-gold-400 px-2 py-0.5 rounded border border-gold-500/30 font-semibold tracking-wider">CAD ($)</span>
+                <span class="text-dark-600">|</span>
+                <a href="mailto:elitetourpb@icloud.com" class="hover:text-gold transition-colors flex items-center gap-1">
+                    <i data-lucide="mail" class="w-3.5 h-3.5 text-gold"></i> elitetourpb@icloud.com
+                </a>
             </div>
         </div>
     </div>
 
-    <!-- NAVBAR -->
-    <header class="sticky top-0 z-40 bg-dark-900/95 backdrop-blur-md border-b border-white/5">
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-dark-800/90 backdrop-blur-md border-b border-dark-600/50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-lg gold-gradient flex items-center justify-center text-black font-serif font-black text-xl shadow-lg shadow-gold-500/20">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-lg bg-gradient-to-br from-gold-accent to-gold-dark flex items-center justify-center text-black font-cinzel font-bold text-xl shadow-lg shadow-gold/10 group-hover:scale-105 transition-transform">
                     ET
                 </div>
                 <div>
-                    <span class="font-serif text-lg sm:text-xl font-bold tracking-wider text-white block">ELITE TOUR</span>
-                    <span class="block text-[10px] tracking-[0.2em] text-gold-500 uppercase font-semibold">Limo Service Canada</span>
+                    <span class="font-cinzel font-bold text-lg sm:text-xl tracking-wider text-slate-100 block group-hover:text-gold transition-colors">
+                        ELITE TOURS
+                    </span>
+                    <span class="text-[10px] tracking-[0.2em] text-gold uppercase block -mt-1 font-medium">
+                        Limo Service Canada
+                    </span>
                 </div>
             </a>
 
-            <!-- Links Desktop -->
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
-                <a href="#calculator" class="text-gray-300 hover:text-gold-400 transition">Instant Quote</a>
-                <a href="#services" class="text-gray-300 hover:text-gold-400 transition">Services & Tours</a>
-                <a href="#fleet" class="text-gray-300 hover:text-gold-400 transition">Fleet</a>
-                <a href="#about" class="text-gray-300 hover:text-gold-400 transition">About Us</a>
+            <!-- Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#calculator" class="hover:text-gold transition-colors">Instant Quote</a>
+                <a href="#services" class="hover:text-gold transition-colors">Services & Tours</a>
+                <a href="#fleet" class="hover:text-gold transition-colors">Fleet</a>
+                <a href="#credentials" class="hover:text-gold transition-colors">Licensing & Safety</a>
             </nav>
 
+            <!-- Action Buttons -->
             <div class="flex items-center gap-3">
-                <a href="https://wa.me/16477032727" target="_blank" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 font-semibold text-xs hover:bg-emerald-500/20 transition">
-                    <i data-lucide="message-square" class="w-3.5 h-3.5"></i> WhatsApp
+                <a href="https://wa.me/16477032727" target="_blank" rel="noopener noreferrer" 
+                   class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/10 text-xs font-semibold uppercase tracking-wider transition-all">
+                    <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i> WhatsApp
                 </a>
-                <a href="#calculator" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full gold-gradient text-black font-semibold text-xs tracking-wider uppercase hover:opacity-90 transition shadow-lg shadow-gold-500/10">
-                    <i data-lucide="calculator" class="w-4 h-4"></i> Book Now
+                <a href="#calculator" 
+                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-gold to-gold-accent text-black text-xs font-bold uppercase tracking-wider hover:brightness-110 shadow-lg shadow-gold/20 transition-all hover:scale-[1.02]">
+                    <i data-lucide="calendar" class="w-4 h-4"></i> Book Now
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- HERO & CALCULADORA INTEGRADA -->
-    <section class="relative pt-10 pb-20 bg-pattern overflow-hidden">
+    <!-- Main Hero & Calculator Section -->
+    <main class="relative pt-8 pb-16 lg:py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                 
-                <!-- Headline & Proposta de Valor -->
+                <!-- Left Column: Value Proposition -->
                 <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-semibold uppercase tracking-widest">
-                        <i data-lucide="crown" class="w-3.5 h-3.5"></i> Executive Chauffeur & Limousine Services
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dark-700/80 border border-gold/40 text-gold text-xs font-medium tracking-wide">
+                        <i data-lucide="crown" class="w-3.5 h-3.5 text-gold-accent"></i>
+                        <span>EXECUTIVE CHAUFFEUR & LIMOUSINE SERVICES</span>
                     </div>
-                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-tight">
-                        First-Class Travel Across <span class="text-transparent bg-clip-text gold-gradient">Canada</span>
+
+                    <h1 class="font-cinzel text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.15]">
+                        First-Class Travel <br>
+                        <span class="gold-gradient-text">Across Canada</span>
                     </h1>
-                    <p class="text-gray-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 font-light">
-                        Specialized in Pearson (YYZ) Airport transfers, corporate roadshows, and exclusive private VIP day tours to Niagara Falls. Punctual, discrete, and luxurious.
+
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        Specialized in Pearson (YYZ) & Billy Bishop (YTZ) airport transfers, corporate roadshows, and exclusive private VIP day tours to Niagara Falls. Punctual, discrete, and luxurious.
                     </p>
 
-                    <!-- Selos de Confiança -->
-                    <div class="pt-4 grid grid-cols-3 gap-4 border-t border-white/10 text-center">
-                        <div>
-                            <p class="text-2xl font-serif font-bold text-gold-400">100%</p>
-                            <p class="text-xs text-gray-400 uppercase mt-0.5">Punctuality</p>
+                    <!-- Trust Stats -->
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-dark-600/70 max-w-lg mx-auto lg:mx-0">
+                        <div class="text-center lg:text-left">
+                            <span class="font-cinzel text-xl sm:text-2xl font-bold text-gold block">100%</span>
+                            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Punctuality</span>
+                        </div>
+                        <div class="text-center lg:text-left border-x border-dark-600/70 px-2">
+                            <span class="font-cinzel text-xl sm:text-2xl font-bold text-gold block">FIXED CAD</span>
+                            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Flat Rates</span>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <span class="font-cinzel text-xl sm:text-2xl font-bold text-gold block">24/7</span>
+                            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Dispatch Support</span>
+                        </div>
+                    </div>
+
+                    <!-- Flyer Official Chauffeur Card -->
+                    <div class="p-4 rounded-xl bg-dark-800/80 border border-dark-600/70 flex items-center gap-4 text-left">
+                        <div class="w-12 h-12 rounded-full bg-dark-700 border border-gold/40 flex items-center justify-center shrink-0 text-gold">
+                            <i data-lucide="user-check" class="w-6 h-6"></i>
                         </div>
                         <div>
-                            <p class="text-2xl font-serif font-bold text-gold-400">Fixed CAD</p>
-                            <p class="text-xs text-gray-400 uppercase mt-0.5">Flat Rates</p>
-                        </div>
-                        <div>
-                            <p class="text-2xl font-serif font-bold text-gold-400">24/7</p>
-                            <p class="text-xs text-gray-400 uppercase mt-0.5">Dispatch Support</p>
+                            <span class="text-xs text-gold uppercase tracking-wider font-semibold block">Licensed VFH Operator & Chauffeur</span>
+                            <h2 class="text-sm font-semibold text-slate-100">Richardson Duque</h2>
+                            <span class="text-xs text-slate-400">Toronto & GTA Professional Chauffeur Services</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- CALCULADORA DE TARIFAS CAD -->
-                <div id="calculator" class="lg:col-span-6 bg-dark-800/95 border border-gold-500/30 rounded-2xl p-6 sm:p-8 shadow-2xl backdrop-blur-xl relative">
-                    <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
-                        <div>
-                            <h2 class="font-serif text-xl font-bold text-white flex items-center gap-2">
-                                <i data-lucide="calculator" class="w-5 h-5 text-gold-500"></i> Instant Rate Calculator
-                            </h2>
-                            <p class="text-xs text-gray-400">Select your ride details for real-time CAD pricing</p>
-                        </div>
-                        <span class="text-xs px-2.5 py-1 bg-gold-500/10 text-gold-400 rounded-md border border-gold-500/20 font-mono">CAD ($)</span>
-                    </div>
-
-                    <form id="quoteForm" class="space-y-4" onsubmit="event.preventDefault(); calculatePrice();">
+                <!-- Right Column: Instant Rate Calculator -->
+                <div id="calculator" class="lg:col-span-6">
+                    <div class="bg-dark-800/95 backdrop-blur-md rounded-2xl p-6 sm:p-8 gold-border-glow relative shadow-2xl">
                         
-                        <!-- Tipo de Serviço -->
-                        <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">Service Type</label>
-                            <select id="serviceType" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-500 transition" onchange="calculatePrice()">
-                                <option value="airport_yyz">Airport Transfer (Toronto Pearson YYZ)</option>
-                                <option value="airport_ytz">Airport Transfer (Billy Bishop YTZ)</option>
-                                <option value="niagara_tour">Niagara Falls VIP Private Tour (8-10 Hours)</option>
-                                <option value="point_to_point">City Point-to-Point (Greater Toronto Area)</option>
-                                <option value="hourly">Hourly Charter / Executive As Directed</option>
-                            </select>
+                        <!-- Card Header -->
+                        <div class="flex items-center justify-between border-b border-dark-600/80 pb-4 mb-6">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="calculator" class="w-5 h-5 text-gold"></i>
+                                <h3 class="font-cinzel font-bold text-lg sm:text-xl text-white tracking-wide">
+                                    Instant Rate Calculator
+                                </h3>
+                            </div>
+                            <span class="px-2.5 py-1 rounded bg-gold/10 border border-gold/30 text-gold text-xs font-mono font-bold">
+                                CAD ($)
+                            </span>
                         </div>
 
-                        <!-- Categoria do Veículo -->
-                        <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">Vehicle Category</label>
-                            <div class="grid grid-cols-3 gap-2">
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="vehicleClass" value="sedan" checked class="peer sr-only" onchange="calculatePrice()">
-                                    <div class="p-2.5 rounded-xl border border-white/10 bg-dark-900 text-center peer-checked:border-gold-500 peer-checked:bg-gold-500/10 transition">
-                                        <i data-lucide="car" class="w-5 h-5 mx-auto text-gold-500 mb-1"></i>
-                                        <span class="block text-xs font-medium text-white">Sedan</span>
-                                        <span class="text-[10px] text-gray-400">1-3 Pax</span>
-                                    </div>
+                        <!-- Form Controls -->
+                        <div class="space-y-4">
+                            
+                            <!-- Service Type Select -->
+                            <div>
+                                <label for="serviceType" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+                                    Service Type
                                 </label>
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="vehicleClass" value="suv" class="peer sr-only" onchange="calculatePrice()">
-                                    <div class="p-2.5 rounded-xl border border-white/10 bg-dark-900 text-center peer-checked:border-gold-500 peer-checked:bg-gold-500/10 transition">
-                                        <i data-lucide="shield" class="w-5 h-5 mx-auto text-gold-500 mb-1"></i>
-                                        <span class="block text-xs font-medium text-white">Luxury SUV</span>
-                                        <span class="text-[10px] text-gray-400">1-6 Pax</span>
-                                    </div>
+                                <select id="serviceType" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-4 py-3 text-sm text-slate-100 focus:outline-none focus:border-gold transition-colors">
+                                    <option value="airport_yyz">Airport Transfer (Toronto Pearson YYZ)</option>
+                                    <option value="airport_ytz">Airport Transfer (Billy Bishop YTZ)</option>
+                                    <option value="niagara_tour">Niagara Falls VIP Private Tour (Full Day)</option>
+                                    <option value="point_to_point">GTA City Point-to-Point</option>
+                                    <option value="hourly">Hourly Charter Service (As-Directed)</option>
+                                </select>
+                            </div>
+
+                            <!-- Vehicle Class Selection -->
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+                                    Vehicle Category
                                 </label>
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="vehicleClass" value="van" class="peer sr-only" onchange="calculatePrice()">
-                                    <div class="p-2.5 rounded-xl border border-white/10 bg-dark-900 text-center peer-checked:border-gold-500 peer-checked:bg-gold-500/10 transition">
-                                        <i data-lucide="bus" class="w-5 h-5 mx-auto text-gold-500 mb-1"></i>
-                                        <span class="block text-xs font-medium text-white">Sprinter Van</span>
-                                        <span class="text-[10px] text-gray-400">1-14 Pax</span>
-                                    </div>
-                                </label>
-                            </div>
-                        </div>
+                                <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                                    
+                                    <!-- Sedan -->
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="vehicleClass" value="sedan" checked class="peer sr-only">
+                                        <div class="p-3 rounded-lg bg-dark-900 border border-dark-600 peer-checked:border-gold peer-checked:bg-gold/10 text-center transition-all">
+                                            <i data-lucide="car" class="w-5 h-5 mx-auto mb-1 text-slate-400 peer-checked:text-gold"></i>
+                                            <span class="text-xs font-bold block text-slate-200">Sedan</span>
+                                            <span class="text-[10px] text-slate-400">1–3 Pax</span>
+                                        </div>
+                                    </label>
 
-                        <!-- Data e Horário -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">Date</label>
-                                <input type="date" id="bookingDate" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-500 transition">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">Time</label>
-                                <input type="time" id="bookingTime" value="09:00" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-500 transition">
-                            </div>
-                        </div>
+                                    <!-- SUV -->
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="vehicleClass" value="suv" class="peer sr-only">
+                                        <div class="p-3 rounded-lg bg-dark-900 border border-dark-600 peer-checked:border-gold peer-checked:bg-gold/10 text-center transition-all">
+                                            <i data-lucide="shield" class="w-5 h-5 mx-auto mb-1 text-slate-400 peer-checked:text-gold"></i>
+                                            <span class="text-xs font-bold block text-slate-200">Luxury SUV</span>
+                                            <span class="text-[10px] text-slate-400">1–6 Pax</span>
+                                        </div>
+                                    </label>
 
-                        <!-- Local de Embarque e Destino -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">Pickup Location</label>
-                                <input type="text" id="pickupAddress" placeholder="e.g., Downtown Toronto Hotel" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-gold-500 transition">
+                                    <!-- Sprinter Van -->
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="vehicleClass" value="van" class="peer sr-only">
+                                        <div class="p-3 rounded-lg bg-dark-900 border border-dark-600 peer-checked:border-gold peer-checked:bg-gold/10 text-center transition-all">
+                                            <i data-lucide="bus" class="w-5 h-5 mx-auto mb-1 text-slate-400 peer-checked:text-gold"></i>
+                                            <span class="text-xs font-bold block text-slate-200">Sprinter Van</span>
+                                            <span class="text-[10px] text-slate-400">1–14 Pax</span>
+                                        </div>
+                                    </label>
+                                </div>
                             </div>
-                            <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">Destination</label>
-                                <input type="text" id="dropoffAddress" placeholder="e.g., Pearson YYZ / Niagara" class="w-full bg-dark-900 border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-gold-500 transition">
-                            </div>
-                        </div>
 
-                        <!-- BOX DE PREÇO ESTIMADO EM CAD -->
-                        <div class="bg-black/70 border border-gold-500/40 rounded-xl p-4 flex items-center justify-between mt-4">
+                            <!-- Date & Time Row -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="bookingDate" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Date</label>
+                                    <input type="date" id="bookingDate" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-4 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-gold transition-colors">
+                                </div>
+                                <div>
+                                    <label for="bookingTime" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Time</label>
+                                    <input type="time" id="bookingTime" value="09:00" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-4 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-gold transition-colors">
+                                </div>
+                            </div>
+
+                            <!-- Pickup & Dropoff Inputs -->
                             <div>
-                                <span class="text-xs text-gray-400 uppercase tracking-widest block font-medium">Estimated Total Fare</span>
-                                <span class="text-[11px] text-gray-500">Taxes, toll estimates & meet & greet included</span>
+                                <label for="pickupAddress" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Pickup Location</label>
+                                <div class="relative">
+                                    <i data-lucide="map-pin" class="w-4 h-4 text-gold absolute left-3.5 top-3.5"></i>
+                                    <input type="text" id="pickupAddress" placeholder="e.g. Downtown Toronto Hotel or Home Address" 
+                                           class="w-full bg-dark-900 border border-dark-600 rounded-lg pl-10 pr-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-gold transition-colors">
+                                </div>
                             </div>
-                            <div class="text-right">
-                                <div class="text-2xl sm:text-3xl font-serif font-bold text-gold-400" id="displayPrice">$125.00 CAD</div>
+
+                            <div>
+                                <label for="dropoffAddress" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Destination</label>
+                                <div class="relative">
+                                    <i data-lucide="navigation" class="w-4 h-4 text-gold-accent absolute left-3.5 top-3.5"></i>
+                                    <input type="text" id="dropoffAddress" placeholder="e.g. Pearson Airport (YYZ) or Niagara Falls" 
+                                           class="w-full bg-dark-900 border border-dark-600 rounded-lg pl-10 pr-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-gold transition-colors">
+                                </div>
                             </div>
-                        </div>
 
-                        <!-- BOTÕES DE FECHAMENTO (3 VIAS) -->
-                        <div class="pt-2 space-y-2.5">
-                            <!-- 1. Reserva com Cartão (Stripe) -->
-                            <button type="button" onclick="openPaymentModal()" class="w-full py-3 px-4 rounded-xl gold-gradient text-black font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:opacity-95 transition shadow-lg shadow-gold-500/20">
-                                <i data-lucide="credit-card" class="w-4 h-4"></i> Book & Pay Online (Debit / Credit)
-                            </button>
+                            <!-- Price Display Card -->
+                            <div class="p-4 rounded-xl bg-dark-900/90 border border-gold/30 mt-4 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Estimated Total Fare</span>
+                                    <span class="text-[10px] text-gold-light">Meet & greet, flight tracking & taxes estimated</span>
+                                </div>
+                                <div class="text-right">
+                                    <span id="displayPrice" class="font-cinzel text-2xl sm:text-3xl font-bold gold-gradient-text block">
+                                        $125.00 CAD
+                                    </span>
+                                </div>
+                            </div>
 
-                            <div class="grid grid-cols-2 gap-2">
-                                <!-- 2. WhatsApp Direct -->
-                                <button type="button" onclick="bookViaWhatsApp()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600/20 border border-emerald-500/40 hover:bg-emerald-600/30 text-emerald-400 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
-                                    <i data-lucide="message-square" class="w-4 h-4"></i> WhatsApp Quote
+                            <!-- Action Buttons -->
+                            <div class="pt-2 space-y-2.5">
+                                <button type="button" onclick="dispatchBookingWhatsApp()" 
+                                        class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-gold to-gold-accent text-black font-bold text-sm uppercase tracking-wider hover:brightness-110 shadow-lg shadow-gold/20 flex items-center justify-center gap-2 transition-all">
+                                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                    Reserve via WhatsApp Concierge
                                 </button>
-                                <!-- 3. Telefone / Ligação -->
-                                <a href="tel:+16477032727" class="w-full py-2.5 px-3 rounded-xl bg-blue-600/20 border border-blue-500/40 hover:bg-blue-600/30 text-blue-300 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
-                                    <i data-lucide="phone" class="w-4 h-4"></i> (647) 703-2727
-                                </a>
+                                
+                                <div class="grid grid-cols-2 gap-2 text-center text-xs">
+                                    <a href="tel:+16477032727" class="py-2.5 px-3 rounded-lg bg-dark-900 border border-dark-600 hover:border-gold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition-colors">
+                                        <i data-lucide="phone-call" class="w-3.5 h-3.5 text-gold"></i> Call Dispatch
+                                    </a>
+                                    <button type="button" onclick="dispatchBookingEmail()" class="py-2.5 px-3 rounded-lg bg-dark-900 border border-dark-600 hover:border-gold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition-colors">
+                                        <i data-lucide="mail" class="w-3.5 h-3.5 text-gold"></i> Request by Email
+                                    </button>
+                                </div>
                             </div>
+
                         </div>
-                    </form>
+                    </div>
                 </div>
 
             </div>
         </div>
-    </section>
+    </main>
 
-    <!-- SEÇÃO: SERVICES & TOURS (TOTALMENTE FUNCIONAL) -->
-    <section id="services" class="py-20 bg-dark-800 border-t border-white/5">
+    <!-- Services & Tours Grid (Reflete o Flyer Promocional) -->
+    <section id="services" class="py-16 bg-dark-900/80 border-t border-dark-600/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-gold-500 text-xs font-semibold uppercase tracking-widest">Premium Services & Tours</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Tailored Transportation & Sightseeing</h2>
-                <p class="text-gray-400 text-sm mt-3">From reliable airport transfers to private day tours across Southern Ontario, explore our specialized executive transportation services.</p>
+            
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-semibold text-gold uppercase tracking-widest block mb-2">Our Premium Solutions</span>
+                <h3 class="font-cinzel text-2xl sm:text-4xl font-bold text-white">
+                    Tailored Luxury Transportation
+                </h3>
+                <p class="text-sm text-slate-400 mt-2">
+                    Experience peerless comfort, privacy, and hospitality across Toronto and surrounding regions.
+                </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 
-                <!-- Serviço 1: Niagara Falls VIP Tour -->
-                <div class="bg-dark-900 border border-gold-500/40 rounded-2xl p-6 flex flex-col justify-between hover:border-gold-400 transition shadow-xl relative group">
-                    <div class="absolute -top-3 right-4 bg-gold-500 text-black text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
-                        Signature Tour
+                <!-- Service 1: Airport Transfers -->
+                <div class="p-6 rounded-2xl bg-dark-800 border border-dark-600 hover:border-gold/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="plane-takeoff" class="w-6 h-6"></i>
                     </div>
-                    <div>
-                        <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-500 mb-4 group-hover:scale-110 transition">
-                            <i data-lucide="compass" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="font-serif text-xl font-bold text-white mb-2">Niagara Falls VIP Private Tour</h3>
-                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
-                            Full-day luxury experience (8-10 hours). Includes customizable stops at Niagara-on-the-Lake wineries, scenic Niagara Parkway, and the Falls.
-                        </p>
-                        <ul class="text-xs text-gray-300 space-y-1.5 mb-6">
-                            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-gold-500"></i> Hotel Pickup & Return</li>
-                            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-gold-500"></i> Flexible Sightseeing Schedule</li>
-                            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-gold-500"></i> Complimentary Refreshments</li>
-                        </ul>
-                    </div>
-                    <button onclick="selectServiceFromCard('niagara_tour')" class="w-full py-2.5 rounded-xl gold-gradient text-black font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 hover:opacity-90 transition">
-                        Select & Calculate Fare <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    <h4 class="font-cinzel font-bold text-lg text-white mb-2">Luxury Airport Transfers</h4>
+                    <p class="text-xs text-gold uppercase font-semibold mb-3">Pearson (YYZ) & Billy Bishop (YTZ)</p>
+                    <ul class="space-y-2 text-xs text-slate-300 mb-6">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold"></i> Inside Terminal Meet & Greet</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold"></i> Real-Time Automated Flight Tracking</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold"></i> Guaranteed Punctuality & Luggage Assist</li>
+                    </ul>
+                    <button onclick="selectServiceFromCard('airport_yyz')" class="text-xs font-bold text-gold hover:text-gold-light flex items-center gap-1">
+                        Book Transfer <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                     </button>
                 </div>
 
-                <!-- Serviço 2: Airport Transfers (YYZ & YTZ) -->
-                <div class="bg-dark-900 border border-white/10 rounded-2xl p-6 flex flex-col justify-between hover:border-gold-500/40 transition group">
-                    <div>
-                        <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-500 mb-4 group-hover:scale-110 transition">
-                            <i data-lucide="plane" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="font-serif text-xl font-bold text-white mb-2">Airport Transfers (YYZ / YTZ)</h3>
-                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
-                            Punctual chauffeur pickup with real-time flight tracking, personalized terminal Meet & Greet, and luggage assistance.
-                        </p>
-                        <ul class="text-xs text-gray-300 space-y-1.5 mb-6">
-                            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-gold-500"></i> Live Flight Delay Monitoring</li>
-                            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-gold-500"></i> Inside Terminal Meet & Greet</li>
-                            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-gold-500"></i> Fixed CAD Airport Flat Rates</li>
-                        </ul>
+                <!-- Service 2: Niagara Falls Tour -->
+                <div class="p-6 rounded-2xl bg-dark-800 border border-dark-600 hover:border-gold/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="compass" class="w-6 h-6"></i>
                     </div>
-                    <button onclick="selectServiceFromCard('airport_yyz')" class="w-full py-2.5 rounded-xl border border-gold-500/40 text-gold-400 hover:bg-gold-500/10 font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition">
-                        Select & Calculate Fare <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    <h4 class="font-cinzel font-bold text-lg text-white mb-2">Curated VIP Niagara Tours</h4>
+                    <p class="text-xs text-gold uppercase font-semibold mb-3">Private Full-Day Excursions</p>
+                    <ul class="space-y-2 text-xs text-slate-300 mb-6">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold"></i> Custom Niagara-on-the-Lake Itineraries</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold"></i> Private Chauffeur at Your Disposal</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold"></i> Door-to-Door Luxury Experience</li>
+                    </ul>
+                    <button onclick="selectServiceFromCard('niagara_tour')" class="text-xs font-bold text-gold hover:text-gold-light flex items-center gap-1">
+                        Book VIP Tour <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                     </button>
                 </div>
 
-                <!-- Serviço 3: Corporate & Hourly Chauffeur -->
-                <div class="bg-dark-900 border border-white/10 rounded-2xl p-6 flex flex-col justify-between hover:border-gold-500/40 transition group">
-                    <div>
-                        <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-500 mb-4 group-hover:scale-110 transition">
-                            <i data-lucide="briefcase" class="w-6 h-6"></i>
-                        </div>
-                        <h3 class="font-serif text-xl font-bold text-white mb-2">Corporate & Hourly Charter</h3>
-                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
-                            Dedicated "As-Directed" executive transportation for business roadshows, corporate executives, board meetings, and special events.
-                        </p>
-                        <ul class="text-xs text-gray-300 space-y-1.5 mb-6">
-                            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-gold-500"></i> Discretion & Confidentiality</li>
-                            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-gold-500"></i> On-Demand Itinerary Changes</li>
-                            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-gold-500"></i> Corporate Invoicing Available</li>
-                        </ul>
+                <!-- Service 3: Corporate & Events -->
+                <div class="p-6 rounded-2xl bg-dark-800 border border-dark-600 hover:border-gold/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="building-2" class="w-6 h-6"></i>
                     </div>
-                    <button onclick="selectServiceFromCard('hourly')" class="w-full py-2.5 rounded-xl border border-gold-500/40 text-gold-400 hover:bg-gold-500/10 font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition">
-                        Select & Calculate Fare <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    <h4 class="font-cinzel font-bold text-lg text-white mb-2">Corporate & Roadshows</h4>
+                    <p class="text-xs text-gold uppercase font-semibold mb-3">Executive Logistics & Hourly Charters</p>
+                    <ul class="space-y-2 text-xs text-slate-300 mb-6">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold"></i> High-Volume Event Transportation</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold"></i> Discretion & Confidentiality Guaranteed</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold"></i> Invoiced Corporate Accounts Available</li>
+                    </ul>
+                    <button onclick="selectServiceFromCard('hourly')" class="text-xs font-bold text-gold hover:text-gold-light flex items-center gap-1">
+                        Book Corporate <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                     </button>
                 </div>
 
@@ -336,396 +397,243 @@
         </div>
     </section>
 
-    <!-- NOSSA FROTA EXECUTIVA -->
-    <section id="fleet" class="py-20 bg-dark-900 border-t border-white/5">
+    <!-- Fleet Overview -->
+    <section id="fleet" class="py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-gold-500 text-xs font-semibold uppercase tracking-widest">Our Fleet</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Executive Luxury Fleet</h2>
-                <p class="text-gray-400 text-sm mt-3">All vehicles are fully licensed, meticulously sanitized, and equipped with Wi-Fi, bottled water, and phone chargers.</p>
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-semibold text-gold uppercase tracking-widest block mb-2">Impeccable Condition</span>
+                <h3 class="font-cinzel text-2xl sm:text-4xl font-bold text-white">
+                    Executive Fleet Standards
+                </h3>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                
-                <!-- Veículo 1: Executive Sedan -->
-                <div class="bg-dark-800 border border-white/10 rounded-2xl p-6 hover:border-gold-500/40 transition group">
-                    <div class="h-44 bg-dark-900 rounded-xl flex items-center justify-center relative overflow-hidden mb-6 border border-white/5">
-                        <i data-lucide="car" class="w-20 h-20 text-gold-500/80 group-hover:scale-110 transition duration-300"></i>
-                        <span class="absolute top-3 right-3 bg-black/60 px-2.5 py-1 rounded text-[11px] text-gray-300 border border-white/10">From $110 CAD</span>
-                    </div>
-                    <h3 class="font-serif text-xl font-bold text-white">Executive Luxury Sedan</h3>
-                    <p class="text-xs text-gold-400 font-medium mt-0.5">Mercedes E-Class / Lexus ES / BMW 5</p>
-                    <div class="mt-4 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
-                        <span class="flex items-center gap-1"><i data-lucide="users" class="w-3.5 h-3.5 text-gold-500"></i> Up to 3 Pax</span>
-                        <span class="flex items-center gap-1"><i data-lucide="briefcase" class="w-3.5 h-3.5 text-gold-500"></i> 2-3 Bags</span>
-                    </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-2xl bg-dark-800/60 border border-dark-600 text-center">
+                    <i data-lucide="car" class="w-8 h-8 text-gold mx-auto mb-3"></i>
+                    <h4 class="font-cinzel font-bold text-lg text-white">Executive Luxury Sedan</h4>
+                    <p class="text-xs text-slate-400 mt-1 mb-3">Capacity: 1–3 Passengers | 2 Large Luggage</p>
+                    <span class="text-xs text-gold font-mono font-semibold">Audi A6 / Lexus ES or Equivalent</span>
                 </div>
-
-                <!-- Veículo 2: Luxury SUV -->
-                <div class="bg-dark-800 border border-gold-500/40 rounded-2xl p-6 relative group shadow-xl">
-                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gold-500 text-black text-[10px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full shadow">
-                        Most Popular
-                    </div>
-                    <div class="h-44 bg-dark-900 rounded-xl flex items-center justify-center relative overflow-hidden mb-6 border border-white/5">
-                        <i data-lucide="shield" class="w-20 h-20 text-gold-500 group-hover:scale-110 transition duration-300"></i>
-                        <span class="absolute top-3 right-3 bg-black/60 px-2.5 py-1 rounded text-[11px] text-gold-400 border border-gold-500/30">From $150 CAD</span>
-                    </div>
-                    <h3 class="font-serif text-xl font-bold text-white">Premium VIP SUV</h3>
-                    <p class="text-xs text-gold-400 font-medium mt-0.5">Cadillac Escalade / Chevrolet Suburban</p>
-                    <div class="mt-4 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
-                        <span class="flex items-center gap-1"><i data-lucide="users" class="w-3.5 h-3.5 text-gold-500"></i> Up to 6 Pax</span>
-                        <span class="flex items-center gap-1"><i data-lucide="briefcase" class="w-3.5 h-3.5 text-gold-500"></i> 6 Bags</span>
-                    </div>
+                <div class="p-6 rounded-2xl bg-dark-800/60 border border-dark-600 text-center">
+                    <i data-lucide="shield" class="w-8 h-8 text-gold mx-auto mb-3"></i>
+                    <h4 class="font-cinzel font-bold text-lg text-white">Premium VIP SUV</h4>
+                    <p class="text-xs text-slate-400 mt-1 mb-3">Capacity: 1–6 Passengers | 5 Large Luggage</p>
+                    <span class="text-xs text-gold font-mono font-semibold">Chevy Suburban / Cadillac Escalade</span>
                 </div>
-
-                <!-- Veículo 3: Sprinter Van -->
-                <div class="bg-dark-800 border border-white/10 rounded-2xl p-6 hover:border-gold-500/40 transition group">
-                    <div class="h-44 bg-dark-900 rounded-xl flex items-center justify-center relative overflow-hidden mb-6 border border-white/5">
-                        <i data-lucide="bus" class="w-20 h-20 text-gold-500/80 group-hover:scale-110 transition duration-300"></i>
-                        <span class="absolute top-3 right-3 bg-black/60 px-2.5 py-1 rounded text-[11px] text-gray-300 border border-white/10">From $240 CAD</span>
-                    </div>
-                    <h3 class="font-serif text-xl font-bold text-white">Executive Sprinter Van</h3>
-                    <p class="text-xs text-gold-400 font-medium mt-0.5">Mercedes-Benz Sprinter Passenger</p>
-                    <div class="mt-4 pt-4 border-t border-white/10 flex justify-between text-xs text-gray-400">
-                        <span class="flex items-center gap-1"><i data-lucide="users" class="w-3.5 h-3.5 text-gold-500"></i> Up to 14 Pax</span>
-                        <span class="flex items-center gap-1"><i data-lucide="briefcase" class="w-3.5 h-3.5 text-gold-500"></i> 14+ Bags</span>
-                    </div>
+                <div class="p-6 rounded-2xl bg-dark-800/60 border border-dark-600 text-center">
+                    <i data-lucide="bus" class="w-8 h-8 text-gold mx-auto mb-3"></i>
+                    <h4 class="font-cinzel font-bold text-lg text-white">Executive Sprinter Van</h4>
+                    <p class="text-xs text-slate-400 mt-1 mb-3">Capacity: 1–14 Passengers | High Capacity Luggage</p>
+                    <span class="text-xs text-gold font-mono font-semibold">Mercedes-Benz Sprinter Executive</span>
                 </div>
-
             </div>
         </div>
     </section>
 
-    <!-- HISTÓRIA E SOBRE A EMPRESA -->
-    <section id="about" class="py-20 bg-dark-800 border-t border-white/5">
+    <!-- Footer & Licensing Credentials -->
+    <footer id="credentials" class="bg-dark-900 border-t border-dark-600/70 pt-12 pb-8 text-xs text-slate-400">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 pb-8 border-b border-dark-700">
                 
-                <div class="lg:col-span-6 space-y-6">
-                    <span class="text-gold-500 text-xs font-semibold uppercase tracking-widest">Our Heritage & Standards</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">About Elite Tour Limo Service Canada</h2>
-                    <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
-                        Registered and operating in Ontario, <strong class="text-white">Elite Tour Limo Service Canada</strong> is committed to delivering premier executive transportation, chauffeured corporate logistics, and curated private tours.
+                <div class="md:col-span-2 space-y-3">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded bg-gold text-black font-cinzel font-bold flex items-center justify-center">ET</div>
+                        <span class="font-cinzel font-bold text-base text-white">ELITE TOUR LIMO SERVICE CANADA</span>
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed max-w-md">
+                        Fully licensed and registered Canadian executive transport operator. Providing discerning clients with uncompromising safety, luxury, and reliability across the Greater Toronto Area and Ontario.
                     </p>
-                    <p class="text-gray-400 text-sm leading-relaxed">
-                        We take pride in our punctuality, spotless fleet, and vetted professional chauffeurs. Whether navigating Toronto business meetings or providing VIP transport to Niagara Falls, our standard is perfection.
-                    </p>
-
-                    <div class="grid grid-cols-2 gap-4 pt-4">
-                        <div class="p-4 rounded-xl bg-dark-900 border border-white/5">
-                            <i data-lucide="award" class="w-6 h-6 text-gold-500 mb-2"></i>
-                            <h4 class="text-white font-semibold text-sm">Licensed Chauffeurs</h4>
-                            <p class="text-gray-400 text-xs mt-1">Background checked and commercially licensed in Canada.</p>
-                        </div>
-                        <div class="p-4 rounded-xl bg-dark-900 border border-white/5">
-                            <i data-lucide="clock" class="w-6 h-6 text-gold-500 mb-2"></i>
-                            <h4 class="text-white font-semibold text-sm">24/7 Availability</h4>
-                            <p class="text-gray-400 text-xs mt-1">Always on schedule with live dispatch coordination.</p>
-                        </div>
-                    </div>
                 </div>
 
-                <div class="lg:col-span-6 bg-dark-900 border border-gold-500/20 rounded-2xl p-8 space-y-6">
-                    <h3 class="font-serif text-2xl font-bold text-white">Why Clients Choose Our Limo Service</h3>
-                    <ul class="space-y-4 text-sm text-gray-300">
-                        <li class="flex items-start gap-3">
-                            <i data-lucide="check-circle-2" class="w-5 h-5 text-gold-500 shrink-0 mt-0.5"></i>
-                            <span><strong>All-Inclusive CAD Pricing:</strong> Clear, upfront rates with no surprise surge charges.</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i data-lucide="check-circle-2" class="w-5 h-5 text-gold-500 shrink-0 mt-0.5"></i>
-                            <span><strong>Immediate Multi-Channel Booking:</strong> Reserve online in seconds or message our dispatch team directly on WhatsApp or by phone at (647) 703-2727.</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i data-lucide="check-circle-2" class="w-5 h-5 text-gold-500 shrink-0 mt-0.5"></i>
-                            <span><strong>Corporate Compliance:</strong> Full HST receipts and documentation issued for corporate expense reports.</span>
-                        </li>
+                <div>
+                    <h5 class="font-cinzel font-bold text-white mb-3 tracking-wider">OFFICIAL LICENSES</h5>
+                    <ul class="space-y-1.5 text-xs text-slate-400 font-mono">
+                        <li>VFH ID: <span class="text-gold">VP-2026-00146-5CB45E</span></li>
+                        <li>Ontario Reg: <span class="text-gold">1001892134</span></li>
+                        <li>City of Toronto Licensed Chauffeur</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="font-cinzel font-bold text-white mb-3 tracking-wider">DIRECT DISPATCH</h5>
+                    <ul class="space-y-1.5 text-xs">
+                        <li class="flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-gold"></i> +1 (647) 703-2727</li>
+                        <li class="flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5 text-gold"></i> elitetourpb@icloud.com</li>
+                        <li class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold"></i> Toronto, ON, Canada</li>
                     </ul>
                 </div>
 
             </div>
-        </div>
-    </section>
 
-    <!-- MODAL DE CHECKOUT / PAGAMENTO COM CARTÃO -->
-    <div id="paymentModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-dark-800 border border-gold-500/40 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
-            <button onclick="closePaymentModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-            
-            <div class="text-center mb-6">
-                <div class="w-12 h-12 rounded-full bg-gold-500/10 border border-gold-500/30 flex items-center justify-center mx-auto mb-3">
-                    <i data-lucide="shield-check" class="w-6 h-6 text-gold-500"></i>
-                </div>
-                <h3 class="font-serif text-xl font-bold text-white">Secure CAD Payment</h3>
-                <p class="text-xs text-gray-400">Elite Tour Limo Service Canada &bull; 256-bit SSL Encryption</p>
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-[11px] text-slate-500">
+                <p>© 2026 Elite Tour Limo Service Canada. All rights reserved.</p>
+                <p>Licensed VFH Operator: Richardson Duque</p>
             </div>
-
-            <div class="bg-dark-900 rounded-xl p-4 mb-6 border border-white/5 text-sm space-y-1.5">
-                <div class="flex justify-between text-gray-400 text-xs">
-                    <span>Service:</span>
-                    <span id="modalService" class="text-white font-medium">Airport Transfer</span>
-                </div>
-                <div class="flex justify-between text-gray-400 text-xs">
-                    <span>Vehicle:</span>
-                    <span id="modalVehicle" class="text-white font-medium">Luxury SUV</span>
-                </div>
-                <div class="flex justify-between border-t border-white/10 pt-2 mt-2 text-base font-bold text-gold-400">
-                    <span>Total Amount:</span>
-                    <span id="modalTotal">$150.00 CAD</span>
-                </div>
-            </div>
-
-            <!-- Formulário Simulado de Cartão -->
-            <form id="cardPaymentForm" onsubmit="handlePaymentSubmit(event)" class="space-y-3.5">
-                <div>
-                    <label class="block text-[11px] font-semibold uppercase text-gray-400 mb-1">Cardholder Name</label>
-                    <input type="text" required placeholder="John Doe" class="w-full bg-dark-900 border border-white/15 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-gold-500">
-                </div>
-                <div>
-                    <label class="block text-[11px] font-semibold uppercase text-gray-400 mb-1">Card Number (Credit or Debit)</label>
-                    <input type="text" required placeholder="•••• •••• •••• ••••" class="w-full bg-dark-900 border border-white/15 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-gold-500">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-[11px] font-semibold uppercase text-gray-400 mb-1">Expiry Date</label>
-                        <input type="text" required placeholder="MM/YY" class="w-full bg-dark-900 border border-white/15 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-gold-500">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold uppercase text-gray-400 mb-1">CVC / CVV</label>
-                        <input type="text" required placeholder="123" class="w-full bg-dark-900 border border-white/15 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-gold-500">
-                    </div>
-                </div>
-
-                <button type="submit" id="payButton" class="w-full mt-4 py-3 rounded-xl gold-gradient text-black font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:opacity-95 transition">
-                    <i data-lucide="lock" class="w-4 h-4"></i> Confirm Reservation & Pay in CAD
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- FOOTER -->
-    <footer class="bg-black border-t border-white/10 py-12 text-gray-400 text-xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-            <div>
-                <div class="flex items-center gap-2 mb-3">
-                    <div class="w-7 h-7 rounded gold-gradient flex items-center justify-center text-black font-serif font-black text-sm">ET</div>
-                    <span class="font-serif font-bold text-white text-base">ELITE TOUR</span>
-                </div>
-                <p class="text-gray-500 leading-relaxed">Elite Tour Limo Service Canada. Premier chauffeured transportation, executive livery, and private tour experiences in Ontario.</p>
-            </div>
-            <div>
-                <h5 class="text-white font-bold mb-3 uppercase tracking-wider text-[11px]">Primary Routes</h5>
-                <ul class="space-y-1.5">
-                    <li>Toronto Pearson (YYZ) Airport Transfer</li>
-                    <li>Billy Bishop (YTZ) Executive Transfer</li>
-                    <li>Niagara Falls Private VIP Day Tour</li>
-                    <li>Corporate As-Directed Chauffeur</li>
-                </ul>
-            </div>
-            <div>
-                <h5 class="text-white font-bold mb-3 uppercase tracking-wider text-[11px]">Direct Contact & Dispatch</h5>
-                <ul class="space-y-1.5">
-                    <li><strong class="text-gray-300">Phone:</strong> <a href="tel:+16477032727" class="hover:text-gold-400">+1 (647) 703-2727</a></li>
-                    <li><strong class="text-gray-300">WhatsApp:</strong> <a href="https://wa.me/16477032727" class="hover:text-gold-400">+1 (647) 703-2727</a></li>
-                    <li><strong class="text-gray-300">Location:</strong> Toronto, Ontario, Canada</li>
-                    <li><strong class="text-gray-300">Service Hours:</strong> 24/7 By Reservation</li>
-                </ul>
-            </div>
-            <div>
-                <h5 class="text-white font-bold mb-3 uppercase tracking-wider text-[11px]">Payment Methods</h5>
-                <p class="text-gray-500 mb-2">Major Credit & Debit Cards accepted in Canadian Dollars (CAD).</p>
-                <div class="flex gap-2 text-gold-500 font-serif font-bold">
-                    <span>VISA</span> &bull; <span>MASTERCARD</span> &bull; <span>AMEX</span>
-                </div>
-            </div>
-        </div>
-        <div class="max-w-7xl mx-auto px-4 border-t border-white/5 pt-6 text-center text-gray-600">
-            &copy; 2026 Elite Tour Limo Service Canada. All rights reserved. Registered Business in Ontario.
         </div>
     </footer>
 
+    <!-- LÓGICA JAVASCRIPT REATIVA E DESPACHO WHATSAPP -->
     <script>
-    // 1. Inicializa ícones do Lucide
-    if (window.lucide) {
-        lucide.createIcons();
-    }
-
-    // 2. Configura a data padrão para hoje
-    const bookingDateInput = document.getElementById('bookingDate');
-    if (bookingDateInput && !bookingDateInput.value) {
-        bookingDateInput.valueAsDate = new Date();
-    }
-
-    // 3. Tabela de Preços Base em CAD
-    const PRICING_MATRIX = {
-        airport_yyz: { sedan: 125, suv: 165, van: 260 },
-        airport_ytz: { sedan: 95, suv: 135, van: 220 },
-        niagara_tour: { sedan: 550, suv: 720, van: 1100 },
-        point_to_point: { sedan: 110, suv: 150, van: 240 },
-        hourly: { sedan: 90, suv: 120, van: 180 }
-    };
-
-    const serviceNames = {
-        airport_yyz: 'Airport Transfer (YYZ Pearson)',
-        airport_ytz: 'Airport Transfer (Billy Bishop YTZ)',
-        niagara_tour: 'Niagara Falls VIP Private Tour',
-        point_to_point: 'GTA City Point-to-Point',
-        hourly: 'Hourly Charter Service'
-    };
-
-    const vehicleNames = {
-        sedan: 'Executive Luxury Sedan',
-        suv: 'Premium VIP SUV',
-        van: 'Executive Sprinter Van'
-    };
-
-    // 4. Detecção inteligente de rota por palavras-chave digitadas
-    function detectServiceFromAddresses(pickupText, dropoffText) {
-        const combined = `${pickupText} ${dropoffText}`.toLowerCase().replace(/[^a-z0-9]/g, '');
-
-        // Palavras-chave para Niagara Falls
-        if (combined.includes('niagara') || combined.includes('niagrafalls') || combined.includes('cliftonhill') || combined.includes('fallsview')) {
-            return 'niagara_tour';
-        }
-        // Palavras-chave para Pearson Airport (YYZ)
-        if (combined.includes('yyz') || combined.includes('pearson') || combined.includes('terminal1') || combined.includes('terminal3')) {
-            return 'airport_yyz';
-        }
-        // Palavras-chave para Billy Bishop Airport (YTZ)
-        if (combined.includes('ytz') || combined.includes('billybishop') || combined.includes('islandairport')) {
-            return 'airport_ytz';
+        // 1. Inicializa Ícones
+        if (window.lucide) {
+            lucide.createIcons();
         }
 
-        return null;
-    }
+        // 2. Define data padrão para hoje
+        const dateInput = document.getElementById('bookingDate');
+        if (dateInput && !dateInput.value) {
+            dateInput.valueAsDate = new Date();
+        }
 
-    // 5. Função principal de cálculo e sincronização
-    function getCurrentCalculation() {
-        const serviceSelect = document.getElementById('serviceType');
-        const pickupInput = document.getElementById('pickupAddress');
-        const dropoffInput = document.getElementById('dropoffAddress');
-        const vehicleChecked = document.querySelector('input[name="vehicleClass"]:checked');
+        // 3. Matriz Tarifária Oficial em CAD
+        const PRICING_MATRIX = {
+            airport_yyz: { sedan: 125, suv: 165, van: 260, name: 'Airport Transfer (Toronto Pearson YYZ)' },
+            airport_ytz: { sedan: 95, suv: 135, van: 220, name: 'Airport Transfer (Billy Bishop YTZ)' },
+            niagara_tour: { sedan: 550, suv: 720, van: 1100, name: 'Niagara Falls VIP Private Tour' },
+            point_to_point: { sedan: 110, suv: 150, van: 240, name: 'GTA City Point-to-Point' },
+            hourly: { sedan: 90, suv: 120, van: 180, name: 'Hourly Charter Service' }
+        };
 
-        const pickup = pickupInput ? pickupInput.value : '';
-        const dropoff = dropoffInput ? dropoffInput.value : '';
-        const vehicle = vehicleChecked ? vehicleChecked.value : 'sedan';
+        const VEHICLE_NAMES = {
+            sedan: 'Executive Luxury Sedan (1-3 Pax)',
+            suv: 'Premium VIP SUV (1-6 Pax)',
+            van: 'Executive Sprinter Van (1-14 Pax)'
+        };
 
-        // Verifica se os endereços digitados exigem correção automática do serviço
-        const detectedService = detectServiceFromAddresses(pickup, dropoff);
-        let service = serviceSelect ? serviceSelect.value : 'airport_yyz';
+        // 4. Detecção Semântica Inteligente de Endereços
+        function detectServiceFromInput(pickup, dropoff) {
+            const combined = `${pickup} ${dropoff}`.toLowerCase().replace(/[^a-z0-9]/g, '');
 
-        if (detectedService && detectedService !== service) {
-            service = detectedService;
-            if (serviceSelect) {
-                serviceSelect.value = detectedService;
+            if (combined.includes('niagara') || combined.includes('falls') || combined.includes('cliftonhill') || combined.includes('fallsview')) {
+                return 'niagara_tour';
+            }
+            if (combined.includes('yyz') || combined.includes('pearson') || combined.includes('terminal1') || combined.includes('terminal3')) {
+                return 'airport_yyz';
+            }
+            if (combined.includes('ytz') || combined.includes('billybishop') || combined.includes('islandairport')) {
+                return 'airport_ytz';
+            }
+            return null;
+        }
+
+        // 5. Cálculo Dinâmico
+        function getBookingPayload() {
+            const serviceSelect = document.getElementById('serviceType');
+            const pickupInput = document.getElementById('pickupAddress');
+            const dropoffInput = document.getElementById('dropoffAddress');
+            const vehicleRadio = document.querySelector('input[name="vehicleClass"]:checked');
+            const bookingDate = document.getElementById('bookingDate');
+            const bookingTime = document.getElementById('bookingTime');
+
+            const pickup = pickupInput ? pickupInput.value.trim() : '';
+            const dropoff = dropoffInput ? dropoffInput.value.trim() : '';
+            const vehicle = vehicleRadio ? vehicleRadio.value : 'sedan';
+
+            // Auto-correção semântica caso o usuário digite termos específicos
+            let service = serviceSelect ? serviceSelect.value : 'airport_yyz';
+            const detected = detectServiceFromInput(pickup, dropoff);
+
+            if (detected && detected !== service) {
+                service = detected;
+                if (serviceSelect) serviceSelect.value = detected;
+            }
+
+            const baseRate = PRICING_MATRIX[service] && PRICING_MATRIX[service][vehicle] 
+                ? PRICING_MATRIX[service][vehicle] 
+                : 125;
+
+            return {
+                service,
+                serviceName: PRICING_MATRIX[service] ? PRICING_MATRIX[service].name : 'Executive Service',
+                vehicle,
+                vehicleName: VEHICLE_NAMES[vehicle],
+                price: baseRate,
+                date: bookingDate ? bookingDate.value : '',
+                time: bookingTime ? bookingTime.value : '',
+                pickup: pickup || 'Downtown Toronto (To be confirmed)',
+                dropoff: dropoff || 'Airport / Destination (To be confirmed)'
+            };
+        }
+
+        function updatePriceDisplay() {
+            const payload = getBookingPayload();
+            const display = document.getElementById('displayPrice');
+            if (display) {
+                display.innerText = `$${payload.price.toFixed(2)} CAD`;
             }
         }
 
-        const price = (PRICING_MATRIX[service] && PRICING_MATRIX[service][vehicle]) 
-            ? PRICING_MATRIX[service][vehicle] 
-            : 125;
-
-        return {
-            service,
-            serviceName: serviceNames[service] || 'Executive Service',
-            vehicle,
-            vehicleName: vehicleNames[vehicle] || 'Executive Vehicle',
-            price: price,
-            date: bookingDateInput ? bookingDateInput.value : '',
-            time: document.getElementById('bookingTime') ? document.getElementById('bookingTime').value : '',
-            pickup: pickup || 'To be specified',
-            dropoff: dropoff || 'To be specified'
-        };
-    }
-
-    function calculatePrice() {
-        const data = getCurrentCalculation();
-        const displayElement = document.getElementById('displayPrice');
-        if (displayElement) {
-            displayElement.innerText = `$${data.price.toFixed(2)} CAD`;
+        function selectServiceFromCard(serviceKey) {
+            const serviceSelect = document.getElementById('serviceType');
+            if (serviceSelect) {
+                serviceSelect.value = serviceKey;
+                updatePriceDisplay();
+            }
+            const calc = document.getElementById('calculator');
+            if (calc) {
+                calc.scrollIntoView({ behavior: 'smooth' });
+            }
         }
-    }
 
-    // 6. Função de clique nos cards de serviço
-    function selectServiceFromCard(serviceValue) {
-        const serviceSelect = document.getElementById('serviceType');
-        if (serviceSelect) {
-            serviceSelect.value = serviceValue;
-            calculatePrice();
-        }
-        const calcSection = document.getElementById('calculator');
-        if (calcSection) {
-            calcSection.scrollIntoView({ behavior: 'smooth' });
-        }
-    }
-
-    // 7. Registro de Event Listeners reativos para digitação e seleções
-    document.addEventListener('DOMContentLoaded', () => {
-        calculatePrice();
-
-        const pickupInput = document.getElementById('pickupAddress');
-        const dropoffInput = document.getElementById('dropoffAddress');
-        const serviceSelect = document.getElementById('serviceType');
-        const vehicleRadios = document.querySelectorAll('input[name="vehicleClass"]');
-
-        if (pickupInput) pickupInput.addEventListener('input', calculatePrice);
-        if (dropoffInput) dropoffInput.addEventListener('input', calculatePrice);
-        if (serviceSelect) serviceSelect.addEventListener('change', calculatePrice);
-
-        vehicleRadios.forEach(radio => {
-            radio.addEventListener('change', calculatePrice);
-        });
-    });
-
-    // Executa imediatamente para garantir inicialização caso o DOM já esteja pronto
-    calculatePrice();
-</script>
-        // WhatsApp com Mensagem Formatada e Telefone Atualizado
-        function bookViaWhatsApp() {
-            const data = getCurrentCalculation();
-            const phoneNumber = "16477032727"; // Número oficial
+        // 6. Despacho Estruturado para WhatsApp
+        function dispatchBookingWhatsApp() {
+            const data = getBookingPayload();
+            const phoneNumber = '16477032727';
             
-            const message = `*ELITE TOUR LIMO SERVICE CANADA - RESERVATION QUOTE*%0A%0A` +
-                `*Service:* ${encodeURIComponent(data.serviceName)}%0A` +
-                `*Vehicle:* ${encodeURIComponent(data.vehicleName)}%0A` +
-                `*Date & Time:* ${encodeURIComponent(data.date)} at ${encodeURIComponent(data.time)}%0A` +
-                `*Pickup Location:* ${encodeURIComponent(data.pickup)}%0A` +
-                `*Destination:* ${encodeURIComponent(data.dropoff)}%0A` +
-                `*Estimated Price:* $${data.price.toFixed(2)} CAD%0A%0A` +
-                `_Hello, I would like to check availability and confirm this reservation._`;
+            const message = `*ELITE TOUR LIMO SERVICE - BOOKING REQUEST*%0A` +
+                `----------------------------------------%0A` +
+                `*Service:* ${data.serviceName}%0A` +
+                `*Vehicle:* ${data.vehicleName}%0A` +
+                `*Date:* ${data.date}%0A` +
+                `*Time:* ${data.time}%0A` +
+                `*Pickup:* ${data.pickup}%0A` +
+                `*Dropoff:* ${data.dropoff}%0A` +
+                `*Estimated Rate:* $${data.price.toFixed(2)} CAD%0A` +
+                `----------------------------------------%0A` +
+                `_Sent via official website instant booking._`;
 
             window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
         }
 
-        // Modal de Pagamento
-        function openPaymentModal() {
-            const data = getCurrentCalculation();
-            document.getElementById('modalService').innerText = data.serviceName;
-            document.getElementById('modalVehicle').innerText = data.vehicleName;
-            document.getElementById('modalTotal').innerText = `$${data.price.toFixed(2)} CAD`;
-            document.getElementById('paymentModal').classList.remove('hidden');
+        // 7. Despacho Alternativo por E-mail
+        function dispatchBookingEmail() {
+            const data = getBookingPayload();
+            const email = 'elitetourpb@icloud.com';
+            const subject = encodeURIComponent(`Booking Request: ${data.serviceName} - ${data.date}`);
+            const body = encodeURIComponent(
+                `ELITE TOUR LIMO SERVICE - BOOKING REQUEST\n` +
+                `----------------------------------------\n` +
+                `Service: ${data.serviceName}\n` +
+                `Vehicle: ${data.vehicleName}\n` +
+                `Date: ${data.date} at ${data.time}\n` +
+                `Pickup: ${data.pickup}\n` +
+                `Dropoff: ${data.dropoff}\n` +
+                `Estimated Rate: $${data.price.toFixed(2)} CAD\n` +
+                `----------------------------------------\n`
+            );
+
+            window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
         }
 
-        function closePaymentModal() {
-            document.getElementById('paymentModal').classList.add('hidden');
-        }
+        // 8. Registro de Event Listeners Reativos
+        document.addEventListener('DOMContentLoaded', () => {
+            updatePriceDisplay();
 
-        function handlePaymentSubmit(e) {
-            e.preventDefault();
-            const btn = document.getElementById('payButton');
-            btn.innerHTML = `<span class="animate-pulse">Processing CAD Payment...</span>`;
-            setTimeout(() => {
-                alert('Reservation confirmed with Elite Tour Limo Service Canada! We will integrate live Stripe checkout in the next step.');
-                closePaymentModal();
-                btn.innerHTML = `<i data-lucide="lock" class="w-4 h-4"></i> Confirm Reservation & Pay in CAD`;
-                lucide.createIcons();
-            }, 1200);
-        }
+            const pickupInput = document.getElementById('pickupAddress');
+            const dropoffInput = document.getElementById('dropoffAddress');
+            const serviceSelect = document.getElementById('serviceType');
+            const vehicleRadios = document.querySelectorAll('input[name="vehicleClass"]');
 
-        // Executa cálculo inicial
-        calculatePrice();
+            if (pickupInput) pickupInput.addEventListener('input', updatePriceDisplay);
+            if (dropoffInput) dropoffInput.addEventListener('input', updatePriceDisplay);
+            if (serviceSelect) serviceSelect.addEventListener('change', updatePriceDisplay);
+
+            vehicleRadios.forEach(radio => {
+                radio.addEventListener('change', updatePriceDisplay);
+            });
+        });
+
+        updatePriceDisplay();
     </script>
 </body>
 </html>
