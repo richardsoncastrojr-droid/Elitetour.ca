@@ -546,70 +546,142 @@
         </div>
     </footer>
 
-    <!-- LÓGICA JAVASCRIPT DA CALCULADORA E AÇÕES -->
     <script>
-        // Inicializa ícones do Lucide
+    // 1. Inicializa ícones do Lucide
+    if (window.lucide) {
         lucide.createIcons();
+    }
 
-        // Configura a data padrão para hoje
-        document.getElementById('bookingDate').valueAsDate = new Date();
+    // 2. Configura a data padrão para hoje
+    const bookingDateInput = document.getElementById('bookingDate');
+    if (bookingDateInput && !bookingDateInput.value) {
+        bookingDateInput.valueAsDate = new Date();
+    }
 
-        // Tabela de Preços Base em CAD
-        const PRICING_MATRIX = {
-            airport_yyz: { sedan: 125, suv: 165, van: 260 },
-            airport_ytz: { sedan: 95, suv: 135, van: 220 },
-            niagara_tour: { sedan: 550, suv: 720, van: 1100 },
-            point_to_point: { sedan: 110, suv: 150, van: 240 },
-            hourly: { sedan: 90, suv: 120, van: 180 }
+    // 3. Tabela de Preços Base em CAD
+    const PRICING_MATRIX = {
+        airport_yyz: { sedan: 125, suv: 165, van: 260 },
+        airport_ytz: { sedan: 95, suv: 135, van: 220 },
+        niagara_tour: { sedan: 550, suv: 720, van: 1100 },
+        point_to_point: { sedan: 110, suv: 150, van: 240 },
+        hourly: { sedan: 90, suv: 120, van: 180 }
+    };
+
+    const serviceNames = {
+        airport_yyz: 'Airport Transfer (YYZ Pearson)',
+        airport_ytz: 'Airport Transfer (Billy Bishop YTZ)',
+        niagara_tour: 'Niagara Falls VIP Private Tour',
+        point_to_point: 'GTA City Point-to-Point',
+        hourly: 'Hourly Charter Service'
+    };
+
+    const vehicleNames = {
+        sedan: 'Executive Luxury Sedan',
+        suv: 'Premium VIP SUV',
+        van: 'Executive Sprinter Van'
+    };
+
+    // 4. Detecção inteligente de rota por palavras-chave digitadas
+    function detectServiceFromAddresses(pickupText, dropoffText) {
+        const combined = `${pickupText} ${dropoffText}`.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+        // Palavras-chave para Niagara Falls
+        if (combined.includes('niagara') || combined.includes('niagrafalls') || combined.includes('cliftonhill') || combined.includes('fallsview')) {
+            return 'niagara_tour';
+        }
+        // Palavras-chave para Pearson Airport (YYZ)
+        if (combined.includes('yyz') || combined.includes('pearson') || combined.includes('terminal1') || combined.includes('terminal3')) {
+            return 'airport_yyz';
+        }
+        // Palavras-chave para Billy Bishop Airport (YTZ)
+        if (combined.includes('ytz') || combined.includes('billybishop') || combined.includes('islandairport')) {
+            return 'airport_ytz';
+        }
+
+        return null;
+    }
+
+    // 5. Função principal de cálculo e sincronização
+    function getCurrentCalculation() {
+        const serviceSelect = document.getElementById('serviceType');
+        const pickupInput = document.getElementById('pickupAddress');
+        const dropoffInput = document.getElementById('dropoffAddress');
+        const vehicleChecked = document.querySelector('input[name="vehicleClass"]:checked');
+
+        const pickup = pickupInput ? pickupInput.value : '';
+        const dropoff = dropoffInput ? dropoffInput.value : '';
+        const vehicle = vehicleChecked ? vehicleChecked.value : 'sedan';
+
+        // Verifica se os endereços digitados exigem correção automática do serviço
+        const detectedService = detectServiceFromAddresses(pickup, dropoff);
+        let service = serviceSelect ? serviceSelect.value : 'airport_yyz';
+
+        if (detectedService && detectedService !== service) {
+            service = detectedService;
+            if (serviceSelect) {
+                serviceSelect.value = detectedService;
+            }
+        }
+
+        const price = (PRICING_MATRIX[service] && PRICING_MATRIX[service][vehicle]) 
+            ? PRICING_MATRIX[service][vehicle] 
+            : 125;
+
+        return {
+            service,
+            serviceName: serviceNames[service] || 'Executive Service',
+            vehicle,
+            vehicleName: vehicleNames[vehicle] || 'Executive Vehicle',
+            price: price,
+            date: bookingDateInput ? bookingDateInput.value : '',
+            time: document.getElementById('bookingTime') ? document.getElementById('bookingTime').value : '',
+            pickup: pickup || 'To be specified',
+            dropoff: dropoff || 'To be specified'
         };
+    }
 
-        function getCurrentCalculation() {
-            const service = document.getElementById('serviceType').value;
-            const vehicle = document.querySelector('input[name="vehicleClass"]:checked').value;
-            const price = PRICING_MATRIX[service][vehicle];
-            
-            const serviceNames = {
-                airport_yyz: 'Airport Transfer (YYZ Pearson)',
-                airport_ytz: 'Airport Transfer (Billy Bishop YTZ)',
-                niagara_tour: 'Niagara Falls VIP Private Tour',
-                point_to_point: 'GTA City Point-to-Point',
-                hourly: 'Hourly Charter Service'
-            };
-
-            const vehicleNames = {
-                sedan: 'Executive Luxury Sedan',
-                suv: 'Premium VIP SUV',
-                van: 'Executive Sprinter Van'
-            };
-
-            return {
-                service,
-                serviceName: serviceNames[service],
-                vehicle,
-                vehicleName: vehicleNames[vehicle],
-                price: price,
-                date: document.getElementById('bookingDate').value,
-                time: document.getElementById('bookingTime').value,
-                pickup: document.getElementById('pickupAddress').value || 'To be specified',
-                dropoff: document.getElementById('dropoffAddress').value || 'To be specified'
-            };
+    function calculatePrice() {
+        const data = getCurrentCalculation();
+        const displayElement = document.getElementById('displayPrice');
+        if (displayElement) {
+            displayElement.innerText = `$${data.price.toFixed(2)} CAD`;
         }
+    }
 
-        function calculatePrice() {
-            const data = getCurrentCalculation();
-            document.getElementById('displayPrice').innerText = `$${data.price.toFixed(2)} CAD`;
-        }
-
-        // Função ao clicar em um serviço da seção "Services & Tours"
-        function selectServiceFromCard(serviceValue) {
-            const serviceSelect = document.getElementById('serviceType');
+    // 6. Função de clique nos cards de serviço
+    function selectServiceFromCard(serviceValue) {
+        const serviceSelect = document.getElementById('serviceType');
+        if (serviceSelect) {
             serviceSelect.value = serviceValue;
             calculatePrice();
-            
-            // Rola suavemente até a calculadora
-            document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
         }
+        const calcSection = document.getElementById('calculator');
+        if (calcSection) {
+            calcSection.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
 
+    // 7. Registro de Event Listeners reativos para digitação e seleções
+    document.addEventListener('DOMContentLoaded', () => {
+        calculatePrice();
+
+        const pickupInput = document.getElementById('pickupAddress');
+        const dropoffInput = document.getElementById('dropoffAddress');
+        const serviceSelect = document.getElementById('serviceType');
+        const vehicleRadios = document.querySelectorAll('input[name="vehicleClass"]');
+
+        if (pickupInput) pickupInput.addEventListener('input', calculatePrice);
+        if (dropoffInput) dropoffInput.addEventListener('input', calculatePrice);
+        if (serviceSelect) serviceSelect.addEventListener('change', calculatePrice);
+
+        vehicleRadios.forEach(radio => {
+            radio.addEventListener('change', calculatePrice);
+        });
+    });
+
+    // Executa imediatamente para garantir inicialização caso o DOM já esteja pronto
+    calculatePrice();
+</script>
         // WhatsApp com Mensagem Formatada e Telefone Atualizado
         function bookViaWhatsApp() {
             const data = getCurrentCalculation();
