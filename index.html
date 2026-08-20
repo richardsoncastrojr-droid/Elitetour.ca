@@ -9,7 +9,7 @@
     <meta name="description" content="Premier Executive Chauffeur, Airport Transfers (YYZ & YTZ), Corporate Travel, and Niagara Falls VIP Tours in Toronto and across Ontario, Canada.">
     <meta name="theme-color" content="#0B0C10">
 
-    <!-- Tipografia: Cinzel & Plus Jakarta Sans -->
+    <!-- Tipografia de Luxo: Cinzel (Títulos) & Plus Jakarta Sans (Texto) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -46,7 +46,7 @@
     <!-- Ícones Lucide -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
-    <!-- Google Maps Platform: Places & Geometry com a Nova Chave de API -->
+    <!-- Google Maps Platform: Places & Geometry com a Chave de API -->
     <script async defer 
         src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDMZ1f4aCLxJA8ynQQSgh7S4xSadYjN-Q0&libraries=places,geometry&callback=initGoogleMapsServices">
     </script>
@@ -70,7 +70,7 @@
             background-image: radial-gradient(#1c202a 1px, transparent 1px);
             background-size: 32px 32px;
         }
-        /* Estilização do menu dropdown do Google Places Autocomplete */
+        /* Estilização do dropdown do Google Places Autocomplete */
         .pac-container {
             background-color: #0c0e12;
             border: 1px solid #C5A059;
@@ -215,7 +215,7 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Instant Rate Calculator -->
+                <!-- Right Column: Instant Rate Calculator with Telemetry -->
                 <div id="calculator" class="lg:col-span-6">
                     <div class="bg-dark-800/95 backdrop-blur-md rounded-2xl p-6 sm:p-8 gold-border-glow relative shadow-2xl">
                         
@@ -240,11 +240,11 @@
                                 <label for="serviceType" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
                                     Service Type
                                 </label>
-                                <select id="serviceType" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-4 py-3 text-sm text-slate-100 focus:outline-none focus:border-gold transition-colors">
+                                <select id="serviceType" onchange="handleServiceChange()" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-4 py-3 text-sm text-slate-100 focus:outline-none focus:border-gold transition-colors">
                                     <option value="airport_yyz">Airport Transfer (Toronto Pearson YYZ)</option>
                                     <option value="airport_ytz">Airport Transfer (Billy Bishop YTZ)</option>
-                                    <option value="niagara_tour">Niagara Falls VIP Private Tour (Full Day)</option>
                                     <option value="point_to_point">GTA City Point-to-Point</option>
+                                    <option value="niagara_tour">Niagara Falls VIP Private Tour (Full Day)</option>
                                     <option value="hourly">Hourly Charter Service (As-Directed)</option>
                                 </select>
                             </div>
@@ -258,7 +258,7 @@
                                     
                                     <!-- Sedan -->
                                     <label class="cursor-pointer">
-                                        <input type="radio" name="vehicleClass" value="sedan" checked class="peer sr-only">
+                                        <input type="radio" name="vehicleClass" value="sedan" checked onchange="updatePriceDisplay()" class="peer sr-only">
                                         <div class="p-3 rounded-lg bg-dark-900 border border-dark-600 peer-checked:border-gold peer-checked:bg-gold/10 text-center transition-all">
                                             <i data-lucide="car" class="w-5 h-5 mx-auto mb-1 text-slate-400 peer-checked:text-gold"></i>
                                             <span class="text-xs font-bold block text-slate-200">Sedan</span>
@@ -268,7 +268,7 @@
 
                                     <!-- SUV -->
                                     <label class="cursor-pointer">
-                                        <input type="radio" name="vehicleClass" value="suv" class="peer sr-only">
+                                        <input type="radio" name="vehicleClass" value="suv" onchange="updatePriceDisplay()" class="peer sr-only">
                                         <div class="p-3 rounded-lg bg-dark-900 border border-dark-600 peer-checked:border-gold peer-checked:bg-gold/10 text-center transition-all">
                                             <i data-lucide="shield" class="w-5 h-5 mx-auto mb-1 text-slate-400 peer-checked:text-gold"></i>
                                             <span class="text-xs font-bold block text-slate-200">Luxury SUV</span>
@@ -278,7 +278,7 @@
 
                                     <!-- Sprinter Van -->
                                     <label class="cursor-pointer">
-                                        <input type="radio" name="vehicleClass" value="van" class="peer sr-only">
+                                        <input type="radio" name="vehicleClass" value="van" onchange="updatePriceDisplay()" class="peer sr-only">
                                         <div class="p-3 rounded-lg bg-dark-900 border border-dark-600 peer-checked:border-gold peer-checked:bg-gold/10 text-center transition-all">
                                             <i data-lucide="bus" class="w-5 h-5 mx-auto mb-1 text-slate-400 peer-checked:text-gold"></i>
                                             <span class="text-xs font-bold block text-slate-200">Sprinter Van</span>
@@ -300,12 +300,12 @@
                                 </div>
                             </div>
 
-                            <!-- Pickup & Dropoff Inputs com Google Places Autocomplete -->
+                            <!-- Pickup & Dropoff Inputs -->
                             <div>
                                 <label for="pickupAddress" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Pickup Location</label>
                                 <div class="relative">
                                     <i data-lucide="map-pin" class="w-4 h-4 text-gold absolute left-3.5 top-3.5"></i>
-                                    <input type="text" id="pickupAddress" placeholder="Start typing address or hotel name..." 
+                                    <input type="text" id="pickupAddress" placeholder="Enter Canadian address or hotel..." 
                                            class="w-full bg-dark-900 border border-dark-600 rounded-lg pl-10 pr-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-gold transition-colors">
                                 </div>
                             </div>
@@ -314,13 +314,40 @@
                                 <label for="dropoffAddress" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Destination</label>
                                 <div class="relative">
                                     <i data-lucide="navigation" class="w-4 h-4 text-gold-accent absolute left-3.5 top-3.5"></i>
-                                    <input type="text" id="dropoffAddress" placeholder="Start typing destination or landmark..." 
+                                    <input type="text" id="dropoffAddress" placeholder="Enter destination airport, landmark, or city..." 
                                            class="w-full bg-dark-900 border border-dark-600 rounded-lg pl-10 pr-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-gold transition-colors">
                                 </div>
                             </div>
 
+                            <!-- Dedicated Calculate Route Trigger Button -->
+                            <button id="btnCalculateRoute" type="button" onclick="calculateRouteMatrix()" 
+                                    class="w-full py-2.5 px-4 rounded-lg bg-dark-900 border border-gold/60 text-gold hover:bg-gold/10 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all">
+                                <i data-lucide="locate-fixed" class="w-4 h-4 text-gold"></i>
+                                ⌖ Calculate Fare from Addresses
+                            </button>
+
+                            <!-- Route Telemetry Card -->
+                            <div id="telemetryCard" class="p-3.5 rounded-xl bg-dark-900/95 border border-gold/40 space-y-1.5">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
+                                    <span id="routeStats" class="font-semibold text-gold-light">
+                                        Calculating optimal route...
+                                    </span>
+                                    <span id="routePolicy" class="text-[11px] text-slate-400">
+                                        20 km included · additional distance priced by vehicle
+                                    </span>
+                                </div>
+                                <div class="flex items-center justify-between pt-1 border-t border-dark-700 text-[11px]">
+                                    <span id="routeEstimateStatus" class="text-gold flex items-center gap-1 font-mono">
+                                        — ROUTE ESTIMATE READY
+                                    </span>
+                                    <span id="routeTypeLabel" class="text-slate-400">
+                                        Address-based dynamic estimate
+                                    </span>
+                                </div>
+                            </div>
+
                             <!-- Price Display Card -->
-                            <div class="p-4 rounded-xl bg-dark-900/90 border border-gold/30 mt-4 flex items-center justify-between">
+                            <div class="p-4 rounded-xl bg-dark-900/90 border border-gold/30 flex items-center justify-between">
                                 <div>
                                     <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">Estimated Total Fare</span>
                                     <span class="text-[10px] text-gold-light">Meet & greet, flight tracking & taxes estimated</span>
@@ -329,23 +356,32 @@
                                     <span id="displayPrice" class="font-cinzel text-2xl sm:text-3xl font-bold gold-gradient-text block">
                                         $125.00 CAD
                                     </span>
+                                    <span class="text-[9px] uppercase tracking-wider text-slate-400 font-mono">Canadian Dollars</span>
                                 </div>
                             </div>
 
                             <!-- Action Buttons -->
                             <div class="pt-2 space-y-2.5">
-                                <button type="button" onclick="dispatchBookingWhatsApp()" 
+                                <!-- Card Payment Button -->
+                                <button type="button" onclick="handleCardPayment()" 
                                         class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-gold to-gold-accent text-black font-bold text-sm uppercase tracking-wider hover:brightness-110 shadow-lg shadow-gold/20 flex items-center justify-center gap-2 transition-all">
-                                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                    <i data-lucide="credit-card" class="w-5 h-5"></i>
+                                    Book & Pay Online (Debit / Credit)
+                                </button>
+
+                                <!-- WhatsApp Concierge Button -->
+                                <button type="button" onclick="dispatchBookingWhatsApp()" 
+                                        class="w-full py-3 px-6 rounded-xl bg-dark-900 border border-emerald-500/50 hover:bg-emerald-500/10 text-emerald-400 font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all">
+                                    <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
                                     Reserve via WhatsApp Concierge
                                 </button>
                                 
                                 <div class="grid grid-cols-2 gap-2 text-center text-xs">
                                     <a href="tel:+16477032727" class="py-2.5 px-3 rounded-lg bg-dark-900 border border-dark-600 hover:border-gold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition-colors">
-                                        <i data-lucide="phone-call" class="w-3.5 h-3.5 text-gold"></i> Call Dispatch
+                                        <i data-lucide="phone-call" class="w-3.5 h-3.5 text-gold"></i> (647) 703-2727
                                     </a>
                                     <button type="button" onclick="dispatchBookingEmail()" class="py-2.5 px-3 rounded-lg bg-dark-900 border border-dark-600 hover:border-gold text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition-colors">
-                                        <i data-lucide="mail" class="w-3.5 h-3.5 text-gold"></i> Request by Email
+                                        <i data-lucide="mail" class="w-3.5 h-3.5 text-gold"></i> Email Quote
                                     </button>
                                 </div>
                             </div>
@@ -462,6 +498,46 @@
         </div>
     </section>
 
+    <!-- Modal de Checkout / Fatura de Pagamento Seguro -->
+    <div id="paymentModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-dark-800 border border-gold/50 rounded-2xl max-w-lg w-full p-6 sm:p-8 gold-border-glow shadow-2xl relative">
+            <button onclick="closePaymentModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="text-center space-y-4">
+                <div class="w-14 h-14 rounded-full bg-gold/10 border border-gold/40 flex items-center justify-center text-gold mx-auto">
+                    <i data-lucide="shield-check" class="w-7 h-7 text-gold"></i>
+                </div>
+                <h3 class="font-cinzel text-xl sm:text-2xl font-bold text-white">
+                    Secure Digital Payment Invoice
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    To guarantee your reservation, our dispatch team will issue an encrypted online invoice payable with <strong class="text-gold">Visa, Mastercard, American Express, Apple Pay, or Debit</strong>.
+                </p>
+
+                <!-- Resumo da Reserva no Modal -->
+                <div class="bg-dark-900 border border-dark-600 rounded-xl p-4 text-left text-xs space-y-2 font-mono text-slate-300">
+                    <div class="flex justify-between"><span class="text-slate-500">Service:</span> <strong id="modalService" class="text-slate-200">-</strong></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Vehicle:</span> <strong id="modalVehicle" class="text-slate-200">-</strong></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Route Metrics:</span> <strong id="modalDistance" class="text-gold">-</strong></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Date/Time:</span> <strong id="modalDateTime" class="text-slate-200">-</strong></div>
+                    <div class="flex justify-between border-t border-dark-700 pt-2"><span class="text-gold">Total (CAD):</span> <strong id="modalPrice" class="text-gold text-sm">-</strong></div>
+                </div>
+
+                <div class="space-y-2 pt-2">
+                    <button type="button" onclick="confirmPaymentViaWhatsApp()" 
+                            class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-gold to-gold-accent text-black font-bold text-xs uppercase tracking-wider hover:brightness-110 flex items-center justify-center gap-2 transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> Request Invoice Link on WhatsApp
+                    </button>
+                    <button type="button" onclick="confirmPaymentViaEmail()" 
+                            class="w-full py-2.5 px-4 rounded-xl bg-dark-900 border border-dark-600 text-slate-300 hover:text-white font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all">
+                        <i data-lucide="mail" class="w-4 h-4 text-gold"></i> Request Invoice by Email
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer & Licensing Credentials -->
     <footer id="credentials" class="bg-dark-900 border-t border-dark-600/70 pt-12 pb-8 text-xs text-slate-400">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -504,9 +580,9 @@
         </div>
     </footer>
 
-    <!-- LÓGICA JAVASCRIPT: GOOGLE MAPS + CALCULADORA + WHATSAPP -->
+    <!-- LÓGICA JAVASCRIPT: GOOGLE MAPS + DISTANCE MATRIX + DYNAMIC PRICING ENGINE -->
     <script>
-        // 1. Inicializa Ícones Lucide
+        // 1. Inicializa Ícones
         if (window.lucide) {
             lucide.createIcons();
         }
@@ -517,13 +593,22 @@
             dateInput.valueAsDate = new Date();
         }
 
-        // 3. Matriz Tarifária Base em CAD
-        const PRICING_MATRIX = {
-            airport_yyz: { sedan: 125, suv: 165, van: 260, name: 'Airport Transfer (Toronto Pearson YYZ)' },
-            airport_ytz: { sedan: 95, suv: 135, van: 220, name: 'Airport Transfer (Billy Bishop YTZ)' },
-            niagara_tour: { sedan: 550, suv: 720, van: 1100, name: 'Niagara Falls VIP Private Tour' },
-            point_to_point: { sedan: 110, suv: 150, van: 240, name: 'GTA City Point-to-Point' },
-            hourly: { sedan: 90, suv: 120, van: 180, name: 'Hourly Charter Service' }
+        // 3. Matriz Tarifária e Parâmetros de Faturamento
+        const PRICING_CONFIG = {
+            baseRates: {
+                airport_yyz: { sedan: 125, suv: 165, van: 260, name: 'Airport Transfer (Toronto Pearson YYZ)' },
+                airport_ytz: { sedan: 95, suv: 135, van: 220, name: 'Airport Transfer (Billy Bishop YTZ)' },
+                point_to_point: { sedan: 110, suv: 150, van: 240, name: 'GTA City Point-to-Point' },
+                niagara_tour: { sedan: 550, suv: 720, van: 1100, name: 'Niagara Falls VIP Private Tour' },
+                hourly: { sedan: 90, suv: 120, van: 180, name: 'Hourly Charter Service' }
+            },
+            // Franquia e Taxa por Km adicional
+            includedKm: 20,
+            kmRates: {
+                sedan: 1.92, // 125 + 73 * 1.92 = 265 CAD para rota Kitchener 93km
+                suv: 2.75,
+                van: 4.10
+            }
         };
 
         const VEHICLE_NAMES = {
@@ -532,7 +617,14 @@
             van: 'Executive Sprinter Van (1-14 Pax)'
         };
 
-        // 4. Detecção Semântica de Rotas
+        // Estado da Rota em Tempo Real
+        let currentRouteMetrics = {
+            distanceKm: 0,
+            durationText: '',
+            isCalculated: false
+        };
+
+        // 4. Detecção Semântica Preventiva de Destinos
         function detectServiceFromInput(pickup, dropoff) {
             const combined = `${pickup} ${dropoff}`.toLowerCase().replace(/[^a-z0-9]/g, '');
 
@@ -548,7 +640,76 @@
             return null;
         }
 
-        // 5. Compilação de Dados e Atualização de Preço
+        // 5. Cálculo Dinâmico com Distance Matrix API
+        function calculateRouteMatrix() {
+            const pickup = document.getElementById('pickupAddress').value.trim();
+            const dropoff = document.getElementById('dropoffAddress').value.trim();
+
+            if (!pickup || !dropoff) {
+                updatePriceDisplay();
+                return;
+            }
+
+            // Se for Niagara VIP ou Hourly, não depende da distância por km
+            const serviceSelect = document.getElementById('serviceType');
+            if (serviceSelect && (serviceSelect.value === 'niagara_tour' || serviceSelect.value === 'hourly')) {
+                updatePriceDisplay();
+                return;
+            }
+
+            if (window.google && google.maps && google.maps.DistanceMatrixService) {
+                const service = new google.maps.DistanceMatrixService();
+                service.getDistanceMatrix({
+                    origins: [pickup],
+                    destinations: [dropoff],
+                    travelMode: google.maps.TravelMode.DRIVING,
+                    unitSystem: google.maps.UnitSystem.METRIC,
+                    avoidHighways: false,
+                    avoidTolls: false
+                }, (response, status) => {
+                    if (status === 'OK' && response.rows[0].elements[0].status === 'OK') {
+                        const element = response.rows[0].elements[0];
+                        const distanceMeters = element.distance.value;
+                        const distanceKm = distanceMeters / 1000;
+                        const durationText = element.duration.text;
+
+                        currentRouteMetrics = {
+                            distanceKm: distanceKm,
+                            durationText: durationText,
+                            isCalculated: true
+                        };
+
+                        renderTelemetryCard(distanceKm, durationText);
+                        updatePriceDisplay();
+                    } else {
+                        // Fallback gracioso caso a rota não seja encontrada
+                        currentRouteMetrics.isCalculated = false;
+                        updatePriceDisplay();
+                    }
+                });
+            } else {
+                updatePriceDisplay();
+            }
+        }
+
+        // 6. Atualização Visual da Telemetria de Rota
+        function renderTelemetryCard(km, duration) {
+            const stats = document.getElementById('routeStats');
+            const status = document.getElementById('routeEstimateStatus');
+            const typeLabel = document.getElementById('routeTypeLabel');
+
+            if (stats) {
+                stats.innerText = `${km.toFixed(1)} km driving distance · about ${duration}`;
+            }
+            if (status) {
+                status.innerText = `— ROUTE ESTIMATE READY`;
+            }
+            if (typeLabel) {
+                typeLabel.innerText = `Address-based dynamic estimate`;
+            }
+        }
+
+        // 7. Compilação de Tarifas
         function getBookingPayload() {
             const serviceSelect = document.getElementById('serviceType');
             const pickupInput = document.getElementById('pickupAddress');
@@ -569,16 +730,27 @@
                 if (serviceSelect) serviceSelect.value = detected;
             }
 
-            const baseRate = PRICING_MATRIX[service] && PRICING_MATRIX[service][vehicle] 
-                ? PRICING_MATRIX[service][vehicle] 
+            const baseRate = PRICING_CONFIG.baseRates[service] && PRICING_CONFIG.baseRates[service][vehicle] 
+                ? PRICING_CONFIG.baseRates[service][vehicle] 
                 : 125;
+
+            let finalPrice = baseRate;
+
+            // Se a rota foi calculada e é uma corrida por distância (Aeroporto ou Ponto a Ponto)
+            if (currentRouteMetrics.isCalculated && service !== 'niagara_tour' && service !== 'hourly') {
+                const excessKm = Math.max(0, currentRouteMetrics.distanceKm - PRICING_CONFIG.includedKm);
+                const kmRate = PRICING_CONFIG.kmRates[vehicle] || 1.92;
+                finalPrice = baseRate + (excessKm * kmRate);
+            }
 
             return {
                 service,
-                serviceName: PRICING_MATRIX[service] ? PRICING_MATRIX[service].name : 'Executive Service',
+                serviceName: PRICING_CONFIG.baseRates[service] ? PRICING_CONFIG.baseRates[service].name : 'Executive Service',
                 vehicle,
                 vehicleName: VEHICLE_NAMES[vehicle],
-                price: baseRate,
+                price: Math.round(finalPrice),
+                distanceKm: currentRouteMetrics.isCalculated ? currentRouteMetrics.distanceKm.toFixed(1) : null,
+                durationText: currentRouteMetrics.isCalculated ? currentRouteMetrics.durationText : null,
                 date: bookingDate ? bookingDate.value : '',
                 time: bookingTime ? bookingTime.value : '',
                 pickup: pickup || 'Toronto / GTA (To be specified)',
@@ -594,11 +766,17 @@
             }
         }
 
+        function handleServiceChange() {
+            currentRouteMetrics.isCalculated = false;
+            updatePriceDisplay();
+            calculateRouteMatrix();
+        }
+
         function selectServiceFromCard(serviceKey) {
             const serviceSelect = document.getElementById('serviceType');
             if (serviceSelect) {
                 serviceSelect.value = serviceKey;
-                updatePriceDisplay();
+                handleServiceChange();
             }
             const calc = document.getElementById('calculator');
             if (calc) {
@@ -606,7 +784,7 @@
             }
         }
 
-        // 6. Integração com Google Places Autocomplete
+        // 8. Inicialização do Google Places Autocomplete
         function initGoogleMapsServices() {
             const options = {
                 componentRestrictions: { country: "ca" },
@@ -620,31 +798,98 @@
                 if (pickupInput && window.google && google.maps && google.maps.places) {
                     const pickupAutocomplete = new google.maps.places.Autocomplete(pickupInput, options);
                     pickupAutocomplete.addListener('place_changed', () => {
-                        updatePriceDisplay();
+                        calculateRouteMatrix();
                     });
                 }
 
                 if (dropoffInput && window.google && google.maps && google.maps.places) {
                     const dropoffAutocomplete = new google.maps.places.Autocomplete(dropoffInput, options);
                     dropoffAutocomplete.addListener('place_changed', () => {
-                        updatePriceDisplay();
+                        calculateRouteMatrix();
                     });
                 }
             } catch (e) {
-                console.warn('Google Maps Places Autocomplete running in standard mode:', e);
+                console.warn('Google Places Autocomplete running in standard mode:', e);
             }
         }
         window.initGoogleMapsServices = initGoogleMapsServices;
 
-        // 7. Despacho Estruturado via WhatsApp
+        // 9. Fluxo de Pagamento com Cartão (Modal)
+        function handleCardPayment() {
+            const data = getBookingPayload();
+            document.getElementById('modalService').innerText = data.serviceName;
+            document.getElementById('modalVehicle').innerText = data.vehicleName;
+            document.getElementById('modalDateTime').innerText = `${data.date} at ${data.time}`;
+            document.getElementById('modalDistance').innerText = data.distanceKm ? `${data.distanceKm} km (${data.durationText})` : 'Standard Flat Route';
+            document.getElementById('modalPrice').innerText = `$${data.price.toFixed(2)} CAD`;
+            
+            const modal = document.getElementById('paymentModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePaymentModal() {
+            const modal = document.getElementById('paymentModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmPaymentViaWhatsApp() {
+            const data = getBookingPayload();
+            const phoneNumber = '16477032727';
+            const metricsText = data.distanceKm ? `*Distance:* ${data.distanceKm} km (~${data.durationText})%0A` : '';
+            
+            const message = `*ELITE TOUR LIMO SERVICE - CARD PAYMENT REQUEST*%0A` +
+                `----------------------------------------%0A` +
+                `*Service:* ${data.serviceName}%0A` +
+                `*Vehicle:* ${data.vehicleName}%0A` +
+                metricsText +
+                `*Date:* ${data.date}%0A` +
+                `*Time:* ${data.time}%0A` +
+                `*Pickup:* ${data.pickup}%0A` +
+                `*Dropoff:* ${data.dropoff}%0A` +
+                `*Total to Charge:* $${data.price.toFixed(2)} CAD%0A` +
+                `----------------------------------------%0A` +
+                `_Please send the secure online credit/debit card invoice link to complete this booking._`;
+
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+            closePaymentModal();
+        }
+
+        function confirmPaymentViaEmail() {
+            const data = getBookingPayload();
+            const email = 'elitetourpb@icloud.com';
+            const subject = encodeURIComponent(`Online Payment Invoice Request: ${data.serviceName} - $${data.price.toFixed(2)} CAD`);
+            const metricsText = data.distanceKm ? `Distance: ${data.distanceKm} km (~${data.durationText})\n` : '';
+            const body = encodeURIComponent(
+                `ELITE TOUR LIMO SERVICE - CREDIT / DEBIT CARD INVOICE REQUEST\n` +
+                `----------------------------------------\n` +
+                `Service: ${data.serviceName}\n` +
+                `Vehicle: ${data.vehicleName}\n` +
+                metricsText +
+                `Date: ${data.date} at ${data.time}\n` +
+                `Pickup: ${data.pickup}\n` +
+                `Dropoff: ${data.dropoff}\n` +
+                `Total Fare: $${data.price.toFixed(2)} CAD\n` +
+                `----------------------------------------\n` +
+                `Please issue the digital payment link (Visa/Mastercard/Amex) to confirm this booking.\n`
+            );
+
+            window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+            closePaymentModal();
+        }
+
+        // 10. Despacho Estruturado via WhatsApp Concierge
         function dispatchBookingWhatsApp() {
             const data = getBookingPayload();
             const phoneNumber = '16477032727';
+            const metricsText = data.distanceKm ? `*Distance:* ${data.distanceKm} km (~${data.durationText})%0A` : '';
             
             const message = `*ELITE TOUR LIMO SERVICE - BOOKING REQUEST*%0A` +
                 `----------------------------------------%0A` +
                 `*Service:* ${data.serviceName}%0A` +
                 `*Vehicle:* ${data.vehicleName}%0A` +
+                metricsText +
                 `*Date:* ${data.date}%0A` +
                 `*Time:* ${data.time}%0A` +
                 `*Pickup:* ${data.pickup}%0A` +
@@ -656,16 +901,18 @@
             window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
         }
 
-        // 8. Despacho Alternativo por E-mail
+        // 11. Despacho Alternativo por E-mail
         function dispatchBookingEmail() {
             const data = getBookingPayload();
             const email = 'elitetourpb@icloud.com';
             const subject = encodeURIComponent(`Booking Request: ${data.serviceName} - ${data.date}`);
+            const metricsText = data.distanceKm ? `Distance: ${data.distanceKm} km (~${data.durationText})\n` : '';
             const body = encodeURIComponent(
                 `ELITE TOUR LIMO SERVICE - BOOKING REQUEST\n` +
                 `----------------------------------------\n` +
                 `Service: ${data.serviceName}\n` +
                 `Vehicle: ${data.vehicleName}\n` +
+                metricsText +
                 `Date: ${data.date} at ${data.time}\n` +
                 `Pickup: ${data.pickup}\n` +
                 `Dropoff: ${data.dropoff}\n` +
@@ -676,22 +923,21 @@
             window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
         }
 
-        // 9. Event Listeners Reativos
+        // 12. Listeners Reativos
         document.addEventListener('DOMContentLoaded', () => {
             updatePriceDisplay();
 
             const pickupInput = document.getElementById('pickupAddress');
             const dropoffInput = document.getElementById('dropoffAddress');
-            const serviceSelect = document.getElementById('serviceType');
-            const vehicleRadios = document.querySelectorAll('input[name="vehicleClass"]');
 
-            if (pickupInput) pickupInput.addEventListener('input', updatePriceDisplay);
-            if (dropoffInput) dropoffInput.addEventListener('input', updatePriceDisplay);
-            if (serviceSelect) serviceSelect.addEventListener('change', updatePriceDisplay);
-
-            vehicleRadios.forEach(radio => {
-                radio.addEventListener('change', updatePriceDisplay);
-            });
+            if (pickupInput) {
+                pickupInput.addEventListener('change', calculateRouteMatrix);
+                pickupInput.addEventListener('blur', calculateRouteMatrix);
+            }
+            if (dropoffInput) {
+                dropoffInput.addEventListener('change', calculateRouteMatrix);
+                dropoffInput.addEventListener('blur', calculateRouteMatrix);
+            }
         });
 
         updatePriceDisplay();
