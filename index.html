@@ -46,6 +46,11 @@
     <!-- Ícones Lucide -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
+    <!-- Google Maps Platform: Places & Geometry -->
+    <script async defer 
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDMZ1f4aCLxJA8ynQQSgh7S4xSadYjN-Q0&libraries=places,geometry&callback=initGoogleMapsServices">
+    </script>
+
     <style>
         .gold-gradient-text {
             background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA7C11 100%);
@@ -64,6 +69,33 @@
             background-color: #07080a;
             background-image: radial-gradient(#1c202a 1px, transparent 1px);
             background-size: 32px 32px;
+        }
+        /* Estilização do menu dropdown do Google Maps Places */
+        .pac-container {
+            background-color: #0c0e12;
+            border: 1px solid #C5A059;
+            border-radius: 8px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin-top: 4px;
+            z-index: 99999 !important;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7);
+        }
+        .pac-item {
+            padding: 8px 12px;
+            border-top: 1px solid #1e222d;
+            color: #e2e8f0;
+            cursor: pointer;
+        }
+        .pac-item:hover {
+            background-color: #14171f;
+        }
+        .pac-item-query {
+            color: #C5A059;
+            font-size: 14px;
+        }
+        .pac-matched {
+            color: #F3E5AB;
+            font-weight: bold;
         }
     </style>
 </head>
@@ -268,12 +300,12 @@
                                 </div>
                             </div>
 
-                            <!-- Pickup & Dropoff Inputs -->
+                            <!-- Pickup & Dropoff Inputs com Google Places Autocomplete -->
                             <div>
                                 <label for="pickupAddress" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Pickup Location</label>
                                 <div class="relative">
                                     <i data-lucide="map-pin" class="w-4 h-4 text-gold absolute left-3.5 top-3.5"></i>
-                                    <input type="text" id="pickupAddress" placeholder="e.g. Downtown Toronto Hotel or Home Address" 
+                                    <input type="text" id="pickupAddress" placeholder="Enter Canadian address or hotel..." 
                                            class="w-full bg-dark-900 border border-dark-600 rounded-lg pl-10 pr-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-gold transition-colors">
                                 </div>
                             </div>
@@ -282,7 +314,7 @@
                                 <label for="dropoffAddress" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Destination</label>
                                 <div class="relative">
                                     <i data-lucide="navigation" class="w-4 h-4 text-gold-accent absolute left-3.5 top-3.5"></i>
-                                    <input type="text" id="dropoffAddress" placeholder="e.g. Pearson Airport (YYZ) or Niagara Falls" 
+                                    <input type="text" id="dropoffAddress" placeholder="Enter destination airport, landmark, or city..." 
                                            class="w-full bg-dark-900 border border-dark-600 rounded-lg pl-10 pr-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-gold transition-colors">
                                 </div>
                             </div>
@@ -326,7 +358,7 @@
         </div>
     </main>
 
-    <!-- Services & Tours Grid (Reflete o Flyer Promocional) -->
+    <!-- Services & Tours Grid -->
     <section id="services" class="py-16 bg-dark-900/80 border-t border-dark-600/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
@@ -472,20 +504,20 @@
         </div>
     </footer>
 
-    <!-- LÓGICA JAVASCRIPT REATIVA E DESPACHO WHATSAPP -->
+    <!-- LÓGICA JAVASCRIPT: GOOGLE MAPS + CALCULADORA + WHATSAPP -->
     <script>
-        // 1. Inicializa Ícones
+        // 1. Inicializa Ícones Lucide
         if (window.lucide) {
             lucide.createIcons();
         }
 
-        // 2. Define data padrão para hoje
+        // 2. Data padrão para hoje
         const dateInput = document.getElementById('bookingDate');
         if (dateInput && !dateInput.value) {
             dateInput.valueAsDate = new Date();
         }
 
-        // 3. Matriz Tarifária Oficial em CAD
+        // 3. Matriz Tarifária Base em CAD
         const PRICING_MATRIX = {
             airport_yyz: { sedan: 125, suv: 165, van: 260, name: 'Airport Transfer (Toronto Pearson YYZ)' },
             airport_ytz: { sedan: 95, suv: 135, van: 220, name: 'Airport Transfer (Billy Bishop YTZ)' },
@@ -500,7 +532,7 @@
             van: 'Executive Sprinter Van (1-14 Pax)'
         };
 
-        // 4. Detecção Semântica Inteligente de Endereços
+        // 4. Detecção Semântica de Rotas
         function detectServiceFromInput(pickup, dropoff) {
             const combined = `${pickup} ${dropoff}`.toLowerCase().replace(/[^a-z0-9]/g, '');
 
@@ -516,7 +548,7 @@
             return null;
         }
 
-        // 5. Cálculo Dinâmico
+        // 5. Compilação de Dados e Atualização de Preço
         function getBookingPayload() {
             const serviceSelect = document.getElementById('serviceType');
             const pickupInput = document.getElementById('pickupAddress');
@@ -529,7 +561,6 @@
             const dropoff = dropoffInput ? dropoffInput.value.trim() : '';
             const vehicle = vehicleRadio ? vehicleRadio.value : 'sedan';
 
-            // Auto-correção semântica caso o usuário digite termos específicos
             let service = serviceSelect ? serviceSelect.value : 'airport_yyz';
             const detected = detectServiceFromInput(pickup, dropoff);
 
@@ -550,8 +581,8 @@
                 price: baseRate,
                 date: bookingDate ? bookingDate.value : '',
                 time: bookingTime ? bookingTime.value : '',
-                pickup: pickup || 'Downtown Toronto (To be confirmed)',
-                dropoff: dropoff || 'Airport / Destination (To be confirmed)'
+                pickup: pickup || 'Toronto / GTA (To be specified)',
+                dropoff: dropoff || 'Destination (To be specified)'
             };
         }
 
@@ -575,7 +606,33 @@
             }
         }
 
-        // 6. Despacho Estruturado para WhatsApp
+        // 6. Integração Oficial com Google Places Autocomplete
+        function initGoogleMapsServices() {
+            const options = {
+                componentRestrictions: { country: "ca" },
+                fields: ["formatted_address", "geometry", "name"]
+            };
+
+            const pickupInput = document.getElementById('pickupAddress');
+            const dropoffInput = document.getElementById('dropoffAddress');
+
+            if (pickupInput && window.google && google.maps && google.maps.places) {
+                const pickupAutocomplete = new google.maps.places.Autocomplete(pickupInput, options);
+                pickupAutocomplete.addListener('place_changed', () => {
+                    updatePriceDisplay();
+                });
+            }
+
+            if (dropoffInput && window.google && google.maps && google.maps.places) {
+                const dropoffAutocomplete = new google.maps.places.Autocomplete(dropoffInput, options);
+                dropoffAutocomplete.addListener('place_changed', () => {
+                    updatePriceDisplay();
+                });
+            }
+        }
+        window.initGoogleMapsServices = initGoogleMapsServices;
+
+        // 7. Despacho Estruturado via WhatsApp
         function dispatchBookingWhatsApp() {
             const data = getBookingPayload();
             const phoneNumber = '16477032727';
@@ -595,7 +652,7 @@
             window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
         }
 
-        // 7. Despacho Alternativo por E-mail
+        // 8. Despacho Alternativo por E-mail
         function dispatchBookingEmail() {
             const data = getBookingPayload();
             const email = 'elitetourpb@icloud.com';
@@ -615,7 +672,7 @@
             window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
         }
 
-        // 8. Registro de Event Listeners Reativos
+        // 9. Event Listeners Reativos
         document.addEventListener('DOMContentLoaded', () => {
             updatePriceDisplay();
 
